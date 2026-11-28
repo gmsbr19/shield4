@@ -64,7 +64,14 @@ const SECOES: SecaoGuia[] = [
     ],
     extra: (
       <div className="esc-destaque">
-        <strong>Como reconhecer um golpe:</strong> urgência fora do normal; remetente parecido, mas não igual; pedido de senha, código ou pagamento; link encurtado ou anexo inesperado. Na dúvida, confirme por outro canal, ligando para a pessoa.
+        <p><strong>Como reconhecer um golpe:</strong></p>
+        <ul className="esc-lista">
+          <li>Urgência fora do normal.</li>
+          <li>Remetente parecido, mas não igual.</li>
+          <li>Pedido de senha, código ou pagamento.</li>
+          <li>Link encurtado ou anexo inesperado.</li>
+        </ul>
+        <p>Na dúvida, confirme por outro canal, ligando para a pessoa.</p>
       </div>
     ),
     ligadas: 'Perguntas ligadas: PR1 a PR5.',

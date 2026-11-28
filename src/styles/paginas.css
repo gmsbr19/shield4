@@ -20,6 +20,8 @@
 /* Destaque (prazo da ANPD, quadro do golpe) */
 .esc-destaque{margin:0;padding:var(--space-4) var(--space-5);border-left:2px solid var(--accent-ink);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--accent-soft);font-size:16px;line-height:1.6;color:var(--ink);}
 .esc-destaque strong{font-weight:600;}
+.esc-destaque > p{margin:0;}
+.esc-destaque > .esc-lista{margin:var(--space-3) 0;gap:var(--space-2);}
 
 /* Fonte de um caso real */
 .esc-fonte{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted);}
