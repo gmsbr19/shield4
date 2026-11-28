@@ -1,0 +1,39 @@
+/* Escudo 4.0 · páginas sem protótipo (Riscos, Guia, Cartilha, Sobre, Privacidade, 404).
+ * Só o que falta além de home.css e diagnostico.css, e só com as variáveis que já existem. */
+
+/* Lista de ações: marcador em accent, mesmo ritmo de texto do .esc-body */
+.esc-lista{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;}
+.esc-lista > li{position:relative;padding-left:var(--space-5);font-size:16px;line-height:1.6;color:var(--ink);}
+.esc-lista > li::before{content:"";position:absolute;left:var(--space-1);top:0.62em;width:8px;height:8px;border-radius:var(--radius-pill);background:var(--accent-ink);}
+
+/* "Por que importa" e textos corridos dentro das seções */
+.esc-por-que{margin:0;font-size:18px;line-height:1.65;color:var(--ink-muted);max-width:var(--container-text);}
+.esc-por-que strong{font-weight:600;color:var(--ink);}
+
+/* Glossário (Riscos) */
+.esc-glossario{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);margin:0;}
+@media (min-width:860px){.esc-glossario{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-7);}}
+.esc-glossario > div{display:flex;flex-direction:column;gap:var(--space-1);padding-top:var(--space-4);border-top:1px solid var(--line);}
+.esc-glossario dt{font:500 13px/1.4 var(--font-mono);letter-spacing:0.04em;color:var(--accent-ink);}
+.esc-glossario dd{margin:0;font-size:16px;line-height:1.6;color:var(--ink-muted);}
+
+/* Destaque (prazo da ANPD, quadro do golpe) */
+.esc-destaque{margin:0;padding:var(--space-4) var(--space-5);border-left:2px solid var(--accent-ink);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--accent-soft);font-size:16px;line-height:1.6;color:var(--ink);}
+.esc-destaque strong{font-weight:600;}
+
+/* Fonte de um caso real */
+.esc-fonte{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted);}
+
+/* Duas colunas de texto lado a lado (Sobre) */
+.esc-duas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5);}
+@media (min-width:860px){.esc-duas{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.esc-bloco{display:flex;flex-direction:column;gap:var(--space-2);}
+
+/* Lista de fontes (Sobre#fontes) */
+.esc-fontes{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;}
+.esc-fontes > li{font-size:16px;line-height:1.6;color:var(--ink-muted);}
+
+/* Política de privacidade: blocos de texto numa coluna */
+.esc-texto{display:flex;flex-direction:column;gap:var(--space-6);max-width:var(--container-text);}
+.esc-texto section{display:flex;flex-direction:column;gap:var(--space-2);}
+.esc-texto .esc-body{color:var(--ink);}
