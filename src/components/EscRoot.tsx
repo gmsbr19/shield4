@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as R
 import { usePathname } from 'next/navigation';
 import { Icon, NavBar, ThemeToggle } from '@/components/escudo';
 import { CircuitoFundo } from '@/components/CircuitoFundo';
+import { Logo } from '@/components/Logo';
 import { embaralhar, movimentoPermitido } from '@/lib/efeitos';
 import { guardarEscolha, lerEscolha, SCRIPT_TEMA_RAIZ, type EscolhaTema, type Tema } from '@/lib/tema';
 
@@ -217,6 +218,7 @@ export function EscRoot({ children }: { children: ReactNode }) {
         links={LINKS.map((l) => ({ ...l, current: l.href === pathname || undefined }))}
         cta={noDiagnostico ? undefined : { label: 'Fazer o diagnóstico', href: '/diagnostico' }}
         actions={navActions}
+        brand={<Logo titulo={false} />}
         homeHref="/"
       />
 

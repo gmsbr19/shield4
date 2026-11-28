@@ -1,4 +1,4 @@
-/* Escudo 4.0 · Home — tokens do design system (tokens.json) + layout da página */
+/* Shield 4.0 · Home — tokens do design system (tokens.json) + layout da página */
 
 /* ---------- Tokens ---------- */
 .esc-root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--radius-pill:999px;--blur-sm:8px;--blur-md:16px;--blur-lg:24px;--blur-glow:80px;--duration-fast:150ms;--duration-base:250ms;--duration-slow:400ms;--duration-reveal:600ms;--duration-fill:900ms;--ease-out:cubic-bezier(0.16, 1, 0.3, 1);--ease-standard:cubic-bezier(0.2, 0, 0, 1);--ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);--container-max:1200px;--container-text:720px;--nav-height:72px;--touch-min:44px;--z-nav:50;--z-overlay:100;--font-sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;}
@@ -143,3 +143,13 @@
   .esc-glass--strong{-webkit-backdrop-filter:blur(var(--blur-md)) saturate(160%);backdrop-filter:blur(var(--blur-md)) saturate(160%);}
 }
 @media (prefers-reduced-transparency: reduce){.esc-glass--strong{-webkit-backdrop-filter:none;backdrop-filter:none;}}
+
+/* Logotipo Shield 4.0 (src/components/Logo.tsx): cores do arquivo da marca, por tema */
+.esc-logo{display:block;height:28px;width:auto;}
+.esc-logo__ink{fill:var(--ink);}
+.esc-logo__dot{fill:#22d3ee;}
+.esc-logo__num{fill:#0094b2;}
+[data-theme="dark"] .esc-logo__num{fill:#0891b2;}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) .esc-logo__num{fill:#0891b2;}}
+.esc-nav__brand .esc-logo{height:26px;}
+.esc-footer .esc-logo{height:32px;}

@@ -1,4 +1,4 @@
-# Escudo 4.0
+# Shield 4.0
 
 Site do projeto de extensão da UNIP sobre segurança digital na Indústria 4.0, com o diagnóstico de cibersegurança para empresas.
 
@@ -88,7 +88,6 @@ A contagem de visitas só funciona no site publicado. Rodando no seu computador,
 - **Onde guardar as respostas (Supabase ou Google Sheets):** hoje `src/lib/armazenamento/index.ts` usa uma implementação provisória que não guarda nada (em desenvolvimento, só mostra no terminal). Para ligar um serviço, escreva outra implementação da interface `Armazenamento` e troque a exportada. Use o `id` como chave: o mesmo diagnóstico pode ser reenviado se a pessoa voltar e mudar respostas, e o feedback chega à parte com o mesmo `id`.
 - **Adaptar o texto das ações pela resposta de P3** (quem cuida da TI): hoje o texto é o do banco de perguntas.
 - **Domínio:** gratuito da Vercel ou próprio.
-- **Nome do site:** manter "Escudo 4.0" ou trocar.
 - **Fonte "Banco de perguntas do diagnóstico"** (Sobre → Fontes): aparece sem link, porque o link do mapa do site é de um documento interno do grupo.
 
 ## Diferenças em relação ao protótipo e ao mapa do site
@@ -96,7 +95,7 @@ A contagem de visitas só funciona no site publicado. Rodando no seu computador,
 Onde o protótipo e o mapa do site diferem, vale o protótipo.
 
 - **Home:** a sobrelinha da abertura é "SEGURANÇA DIGITAL NA INDÚSTRIA 4.0" (no mapa, "PROJETO DE EXTENSÃO · UNIP"), e a seção Sobre o projeto tem só "Somos estudantes de Engenharia da UNIP.".
-- **Rodapé:** "Escudo 4.0 é feito por estudantes…" e "2026 · UNIP" (no mapa, "é um projeto de extensão de estudantes…" e "2026 · Projeto de extensão UNIP").
+- **Rodapé:** "Shield 4.0 é feito por estudantes…" e "2026 · UNIP" (no mapa, "é um projeto de extensão de estudantes…" e "2026 · Projeto de extensão UNIP").
 - **Endereços:** os links "#/rota" do protótipo viraram "/rota"; "Fontes" aponta para `/sobre#fontes`.
 - **Diagnóstico:** o resultado tem endereço próprio (`/diagnostico/resultado`) e as respostas ficam no `sessionStorage` da aba. "Refazer o diagnóstico" apaga tudo.
 - **PDF:** não havia protótipo. Usa a fonte Helvetica (padrão do PDF) e as cores do tema claro.
@@ -108,3 +107,9 @@ Onde o protótipo e o mapa do site diferem, vale o protótipo.
 - `/api/respostas` aceita só o que o banco de perguntas permite guardar (perfil, respostas, feedback e, com a caixa marcada, o nome da empresa). Recusa qualquer outro campo e não lê IP nem navegador.
 - O relatório em PDF é gerado no navegador e não passa pelo servidor.
 - Cabeçalhos de segurança em `next.config.ts`: Content-Security-Policy (com `frame-ancestors 'none'`), HSTS, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.
+
+## Marca
+
+O nome do site é "Shield 4.0" (antes "Escudo 4.0"). Os arquivos do logotipo ficam em `public/marca/` (SVG e PNG, nas versões claro, escuro, branco e preto, mais o símbolo), e os favicons em `src/app/` (`favicon.ico`, `icon.svg`, `apple-icon.png`; os ícones de 192 e 512 px vão no `manifest.ts`). No menu e no rodapé o logotipo é o componente `src/components/Logo.tsx`, um SVG inline que troca as cores com o tema. O PDF do diagnóstico usa `public/marca/shield-4-0-logotipo-claro.png`.
+
+Os nomes internos (pasta `escudo`, classes `esc-` e as chaves `escudo-tema` e `escudo-diagnostico` do navegador) ficaram como estavam: trocá-los apagaria o tema escolhido e o diagnóstico em andamento de quem já visitou o site.

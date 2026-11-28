@@ -9,7 +9,7 @@ import phishing from '../../../public/ilustracoes/ameaca-phishing.png';
 
 export const metadata: Metadata = {
   title: 'Riscos',
-  openGraph: { title: 'Riscos · Escudo 4.0' },
+  openGraph: { title: 'Riscos · Shield 4.0' },
 };
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;

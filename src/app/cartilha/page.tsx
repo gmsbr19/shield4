@@ -10,7 +10,7 @@ import cartilha from '../../../public/ilustracoes/cartilha-pessoa-notebook.png';
 
 export const metadata: Metadata = {
   title: 'Cartilha',
-  openGraph: { title: 'Cartilha · Escudo 4.0' },
+  openGraph: { title: 'Cartilha · Shield 4.0' },
 };
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;

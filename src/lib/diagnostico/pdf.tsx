@@ -3,7 +3,7 @@
 // Conteúdo, pelo mapa do site: título, data, segmento e porte, nota geral e faixa, nota por área,
 // as 3 prioridades com as ações, todas as respostas, o aviso e o endereço do site.
 // Cores: valores do tema claro do design system (tokens.json). Fonte: Helvetica, embutida no leitor de PDF.
-import { Document, Font, Page, StyleSheet, Text, View, pdf } from '@react-pdf/renderer';
+import { Document, Font, Image, Page, StyleSheet, Text, View, pdf } from '@react-pdf/renderer';
 import { AVISO, FUNCOES, MENSAGEM_FAIXA, NOME_FAIXA, NOME_FUNCAO, ROTULO_RESPOSTA } from '@/content/diagnostico/textos';
 import { calcular, faixaDaNota, perguntasDaEmpresa } from './calculo';
 import type { Faixa, Resposta, Respostas } from './tipos';
@@ -21,6 +21,7 @@ const COR = {
 
 const s = StyleSheet.create({
   page: { paddingTop: 48, paddingBottom: 48, paddingHorizontal: 48, fontFamily: 'Helvetica', fontSize: 10, lineHeight: 1.45, color: COR.ink },
+  logo: { width: 120, height: 25, marginBottom: 20 },
   overline: { fontSize: 8, letterSpacing: 1, color: COR.accent, marginBottom: 6 },
   titulo: { fontFamily: 'Helvetica-Bold', fontSize: 18, lineHeight: 1.2, marginBottom: 8 },
   meta: { color: COR.muted, marginBottom: 2 },
@@ -47,14 +48,16 @@ const s = StyleSheet.create({
   endereco: { marginTop: 4, color: COR.accent },
 });
 
-export function Relatorio({ respostas, endereco, data }: { respostas: Respostas; endereco: string; data: string }) {
+export function Relatorio({ respostas, endereco, data, logo }: { respostas: Respostas; endereco: string; data: string; logo?: string }) {
   const r = calcular(respostas);
   const perguntas = perguntasDaEmpresa(respostas);
   return (
-    <Document title="Diagnóstico de segurança digital · Escudo 4.0" author="Escudo 4.0" language="pt-BR">
+    <Document title="Diagnóstico de segurança digital · Shield 4.0" author="Shield 4.0" language="pt-BR">
       <Page size="A4" style={s.page}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- Image do react-pdf não tem alt */}
+        {logo ? <Image style={s.logo} src={logo} /> : null}
         <Text style={s.overline}>RESULTADO</Text>
-        <Text style={s.titulo}>Diagnóstico de segurança digital · Escudo 4.0</Text>
+        <Text style={s.titulo}>Diagnóstico de segurança digital · Shield 4.0</Text>
         <Text style={s.meta}>Data: {data}</Text>
         <Text style={s.meta}>Segmento: {respostas.P1}</Text>
         <Text style={s.meta}>Porte: {respostas.P2} pessoas</Text>
@@ -112,7 +115,7 @@ export function Relatorio({ respostas, endereco, data }: { respostas: Respostas;
         </View>
 
         <Text style={s.aviso}>{AVISO}</Text>
-        <Text style={s.endereco}>Escudo 4.0 · {endereco}</Text>
+        <Text style={s.endereco}>Shield 4.0 · {endereco}</Text>
 
       </Page>
     </Document>
@@ -122,11 +125,11 @@ export function Relatorio({ respostas, endereco, data }: { respostas: Respostas;
 export async function baixarRelatorio(respostas: Respostas): Promise<void> {
   const data = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
   const endereco = window.location.host;
-  const blob = await pdf(<Relatorio respostas={respostas} endereco={endereco} data={data} />).toBlob();
+  const blob = await pdf(<Relatorio respostas={respostas} endereco={endereco} data={data} logo={`${window.location.origin}/marca/shield-4-0-logotipo-claro.png`} />).toBlob();
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'diagnostico-escudo-4-0.pdf';
+  a.download = 'diagnostico-shield-4-0.pdf';
   document.body.appendChild(a);
   a.click();
   a.remove();

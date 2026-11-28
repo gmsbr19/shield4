@@ -47,6 +47,8 @@ export interface NavBarProps {
   cta?: { label: string; href: string };
   /** Extra controls before the CTA, usually <ThemeToggle compact />. */
   actions?: React.ReactNode;
+  /** Conteúdo da marca no menu (o logotipo). Sem ele, mostra o texto "Shield 4.0". */
+  brand?: React.ReactNode;
   homeHref?: string;
   id?: string;
   className?: string;

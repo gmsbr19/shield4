@@ -11,7 +11,7 @@ import backupNuvem from '../../../public/ilustracoes/backup-nuvem.png';
 
 export const metadata: Metadata = {
   title: 'Guia',
-  openGraph: { title: 'Guia · Escudo 4.0' },
+  openGraph: { title: 'Guia · Shield 4.0' },
 };
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;

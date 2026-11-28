@@ -7,7 +7,7 @@ import { Rodape } from '@/components/Rodape';
 
 export const metadata: Metadata = {
   title: 'Privacidade',
-  openGraph: { title: 'Privacidade · Escudo 4.0' },
+  openGraph: { title: 'Privacidade · Shield 4.0' },
 };
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;

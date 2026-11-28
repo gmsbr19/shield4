@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* Componentes do design system Escudo 4.0.
+/* Componentes do design system Shield 4.0 (antes Escudo 4.0).
  * Conversão mecânica de referencias/design-system/project/components/bundle.js:
  * a lógica, o markup e as classes são os mesmos; só o acesso a window.React virou import
  * e cada componente é exportado. Os tipos ficam em index.ts (copiados de index.d.ts). */
@@ -126,7 +126,7 @@ function NavBar(props) {
   }
   return h('header', { className: cx('esc-nav-wrap', props.className) },
     h('nav', { className: 'esc-nav esc-glass esc-glass--strong', 'aria-label': 'Principal' },
-      h('a', { href: props.homeHref || '#', className: 'esc-nav__brand esc-focusable' }, 'Escudo', h('span', null, '4.0')),
+      h('a', { href: props.homeHref || '#', className: 'esc-nav__brand esc-focusable', 'aria-label': props.brand ? 'Shield 4.0, início' : undefined }, props.brand || h(React.Fragment, null, 'Shield', h('span', null, '4.0'))),
       h('ul', { className: 'esc-nav__links' }, linkItems(false)),
       h('div', { className: 'esc-nav__actions' },
         props.actions || null,

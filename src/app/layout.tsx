@@ -13,13 +13,13 @@ const plexMono = IBM_Plex_Mono({ weight: ['400', '500'], subsets: ['latin', 'lat
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: 'Escudo 4.0 · Segurança digital na Indústria 4.0', template: '%s · Escudo 4.0' },
+  title: { default: 'Shield 4.0 · Segurança digital na Indústria 4.0', template: '%s · Shield 4.0' },
   description: DESCRICAO,
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Escudo 4.0',
-    title: 'Escudo 4.0 · Segurança digital na Indústria 4.0',
+    siteName: 'Shield 4.0',
+    title: 'Shield 4.0 · Segurança digital na Indústria 4.0',
     description: DESCRICAO,
     images: [{ url: '/ilustracoes/hero-pessoa-escudo.png', width: 691, height: 408, alt: '' }],
   },

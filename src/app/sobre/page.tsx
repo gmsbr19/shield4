@@ -8,7 +8,7 @@ import { Rodape } from '@/components/Rodape';
 
 export const metadata: Metadata = {
   title: 'Sobre',
-  openGraph: { title: 'Sobre · Escudo 4.0' },
+  openGraph: { title: 'Sobre · Shield 4.0' },
 };
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;
@@ -44,7 +44,7 @@ export default function Sobre() {
           <div className="esc-head">
             <p className="esc-overline esc-reveal" style={i(0)}>SOBRE</p>
             <h1 className="esc-display esc-reveal" id="t-sobre" style={i(1)}>Um projeto de extensão da UNIP</h1>
-            <p className="esc-lead esc-reveal" style={i(2)}>O Escudo 4.0 faz parte do projeto de extensão &quot;Segurança digital e proteção de dados: desafios da engenharia na era da Indústria 4.0&quot;, dos cursos de Engenharia Civil e Engenharia Mecânica da Universidade Paulista. O objetivo é levar conhecimento sobre segurança digital e proteção de dados a estudantes, profissionais e empresas, de forma clara e prática.</p>
+            <p className="esc-lead esc-reveal" style={i(2)}>O Shield 4.0 faz parte do projeto de extensão &quot;Segurança digital e proteção de dados: desafios da engenharia na era da Indústria 4.0&quot;, dos cursos de Engenharia Civil e Engenharia Mecânica da Universidade Paulista. O objetivo é levar conhecimento sobre segurança digital e proteção de dados a estudantes, profissionais e empresas, de forma clara e prática.</p>
           </div>
         </Secao>
 
