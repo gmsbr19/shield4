@@ -5,14 +5,16 @@ const dev = process.env.NODE_ENV !== 'production';
 // Content-Security-Policy.
 // script-src precisa de 'unsafe-inline': o Next.js injeta scripts inline com os dados das páginas
 // estáticas (e há o script do tema no <head>), e nonces obrigariam a renderizar tudo por requisição.
+// 'wasm-unsafe-eval': o gerador do PDF (react-pdf) usa WebAssembly para montar o layout das páginas.
 // Mesmo assim, nada de fora do próprio domínio pode rodar, ser carregado ou receber dados.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
+  // data: o gerador do PDF lê o próprio WebAssembly, embutido como data: URL (nada sai do navegador).
+  `connect-src 'self' data:${dev ? ' ws: wss:' : ''}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
