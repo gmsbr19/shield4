@@ -1,0 +1,6 @@
+/* CSS global, na ordem dos protótipos: tokens → design system → páginas → fontes. */
+@import '../styles/tokens.css';
+@import '../styles/escudo/bundle.css';
+@import '../styles/escudo/home.css';
+@import '../styles/escudo/diagnostico.css';
+@import '../styles/fontes.css';

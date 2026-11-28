@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnóstico · Escudo 4.0</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/escudo/components/bundle.css">
+<script src="ds/escudo/components/bundle.js"></script>
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="diagnostico.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="esc-root" data-theme="{{ theme }}" ref="{{ r.root }}" onPointerMove="{{ onMove }}" onPointerDown="{{ onDown }}" onPointerLeave="{{ onLeave }}" onPointerOver="{{ onOver }}" onClick="{{ onRootClick }}" style="font-family: var(--font-sans); color: var(--ink);">
+
+<!-- Fundo de circuitos, igual ao da Home -->
+<div class="esc-circuit" aria-hidden="true" ref="{{ r.circuit }}">
+<svg class="esc-circuit__base" focusable="false">
+<defs>
+<g id="esc-trace-core" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="440" y="250" width="56" height="40" rx="4"></rect>
+<path d="M452 250V240M468 250V240M484 250V240M452 290V300M468 290V300M484 290V300"></path>
+<path d="M468 240V200L500 168H580"></path>
+<path d="M484 300V340L516 372H640"></path>
+<path d="M440 270H380L356 294V330"></path>
+<g fill="currentColor" stroke="none">
+<circle cx="580" cy="168" r="2.5"></circle><circle cx="640" cy="372" r="2.5"></circle><circle cx="356" cy="330" r="2.5"></circle>
+<circle cx="600" cy="470" r="1.5"></circle>
+</g>
+</g>
+<g id="esc-trace" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<use href="#esc-trace-core"></use>
+<path d="M0 80H140L172 112H300"></path>
+<path d="M720 80H660L628 48V0"></path>
+<path d="M628 600V560L596 528H520"></path>
+<path d="M210 600V470L242 438V360"></path>
+<path d="M210 0V36"></path>
+<path d="M0 420H60L84 444H130"></path>
+<path d="M720 420H690"></path>
+<g fill="currentColor" stroke="none">
+<circle cx="300" cy="112" r="2.5"></circle><circle cx="520" cy="528" r="2.5"></circle><circle cx="242" cy="360" r="2.5"></circle><circle cx="210" cy="36" r="2.5"></circle><circle cx="130" cy="444" r="2.5"></circle><circle cx="690" cy="420" r="2.5"></circle>
+<circle cx="90" cy="250" r="1.5"></circle><circle cx="330" cy="560" r="1.5"></circle>
+</g>
+</g>
+<pattern id="esc-circ-a" width="720" height="600" patternUnits="userSpaceOnUse"><use href="#esc-trace" style="color: var(--circuit-ink);"></use></pattern>
+<pattern id="esc-circ-b" width="1040" height="880" patternUnits="userSpaceOnUse" patternTransform="translate(1100 380) scale(-1 1)"><use href="#esc-trace-core" style="color: var(--circuit-ink);"></use></pattern>
+<pattern id="esc-circ-lit-a" width="720" height="600" patternUnits="userSpaceOnUse"><use href="#esc-trace" style="color: var(--accent-ink);"></use></pattern>
+<pattern id="esc-circ-lit-b" width="1040" height="880" patternUnits="userSpaceOnUse" patternTransform="translate(1100 380) scale(-1 1)"><use href="#esc-trace-core" style="color: var(--accent-ink);"></use></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#esc-circ-a)"></rect>
+<rect width="100%" height="100%" fill="url(#esc-circ-b)"></rect>
+</svg>
+<svg class="esc-circuit__lit" focusable="false"><rect width="100%" height="100%" fill="url(#esc-circ-lit-a)"></rect><rect width="100%" height="100%" fill="url(#esc-circ-lit-b)"></rect></svg>
+</div>
+
+<!-- Menu: nas telas do diagnóstico, sem o botão "Fazer o diagnóstico" -->
+<x-import component-from-global-scope="Escudo.NavBar" links="{{ links }}" actions="{{ navActions }}" home-href="#" style="position: sticky; top: 12px; z-index: 50; display: block;"></x-import>
+
+<main class="esc-main {{ v.mainCls }}" id="conteudo" tabindex="-1" ref="{{ r.main }}">
+
+<!-- 1. Abertura -->
+<sc-if value="{{ v.isAbertura }}" hint-placeholder-val="{{ true }}">
+<div class="esc-screen {{ v.anim }}">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 560px; height: 560px; top: 55%; left: 50%; transform: translate(-50%, -50%);"></div>
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 420px; height: 420px; top: 30%; left: 12%;"></div>
+<div class="esc-col">
+<div class="esc-head">
+<p class="esc-overline">DIAGNÓSTICO</p>
+<h1 class="esc-display">Diagnóstico de segurança digital</h1>
+<p class="esc-lead">Responda de 17 a 24 perguntas sobre a sua empresa e veja, no fim, a nota em seis áreas e as 3 ações mais urgentes.</p>
+</div>
+<x-import component-from-global-scope="Escudo.GlassPanel" padding="lg">
+<ul class="esc-feats">
+<li class="esc-feat"><span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span>Cerca de 5 minutos</li>
+<li class="esc-feat"><span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 8 5 5"></path><path d="m22 8-5 5"></path></svg></span>Anônimo e sem cadastro</li>
+<li class="esc-feat"><span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg></span>Relatório em PDF no final</li>
+</ul>
+<div class="esc-who">
+<h2 class="esc-label">Quem deve responder</h2>
+<p class="esc-body" style="color: var(--ink);">Dono, sócio ou gestor. Não precisa ser da área de TI: quando não souber, marque "Não sei". Isso também é um resultado.</p>
+</div>
+</x-import>
+<p class="esc-small">Este diagnóstico é educativo e não substitui uma auditoria de segurança.</p>
+<div class="esc-start">
+<x-import component-from-global-scope="Escudo.Button" variant="primary" size="lg" icon-after="arrowRight" on-click="{{ start }}">Começar</x-import>
+<a class="esc-link" href="#">Como usamos as respostas</a>
+</div>
+<p style="margin: 0;"><a class="esc-link esc-link--quiet" href="#exemplo" onClick="{{ loadSample }}">Ver exemplo de resultado</a></p>
+</div>
+</div>
+</sc-if>
+
+<!-- 2. Perfil da empresa: mesmo visual do QuestionCard, com as opções do banco -->
+<sc-if value="{{ v.isPerfil }}" hint-placeholder-val="{{ false }}">
+<div class="esc-screen esc-qstage {{ v.anim }}">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 520px; height: 520px; top: 60%; left: 70%; transform: translate(-50%, -50%);"></div>
+<div class="esc-stage-head">
+<h1 class="esc-h1">Primeiro, conte um pouco sobre a empresa</h1>
+<p class="esc-body">Estas respostas não entram na nota. Servem para mostrar as perguntas certas para o seu setor.</p>
+</div>
+<section class="esc-glass esc-glass--pad-lg esc-q" aria-label="Perfil da empresa">
+<div class="esc-q__meta"><span></span><span class="esc-q__step">Pergunta {{ perfil.n }} de 4</span></div>
+<div class="esc-progress" role="progressbar" aria-label="Progresso do diagnóstico" aria-valuemin="0" aria-valuemax="4" aria-valuenow="{{ perfil.n }}"><span style="width: {{ perfil.pct }};"></span></div>
+<fieldset class="esc-q__fieldset">
+<legend class="esc-q__title">{{ perfil.text }}</legend>
+<div class="esc-q__options">
+<sc-for list="{{ perfil.opts }}" as="o" hint-placeholder-count="5">
+<label class="esc-opt {{ o.cls }}"><input type="radio" class="esc-opt__input" name="{{ perfil.name }}" value="{{ o.label }}" checked="{{ o.checked }}" onChange="{{ o.pick }}"><span class="esc-opt__dot" aria-hidden="true"></span><span class="esc-opt__text">{{ o.label }}</span></label>
+</sc-for>
+</div>
+</fieldset>
+<div class="esc-q__nav">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" icon-before="arrowLeft" on-click="{{ back }}">Voltar</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="primary" icon-after="arrowRight" disabled="{{ perfil.nextDisabled }}" on-click="{{ next }}">Próxima</x-import>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- 3a. Transição para o bloco do segmento -->
+<sc-if value="{{ v.isTrans }}" hint-placeholder-val="{{ false }}">
+<div class="esc-screen esc-qstage {{ v.anim }}">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 520px; height: 520px; top: 50%; left: 30%; transform: translate(-50%, -50%);"></div>
+<section class="esc-glass esc-glass--pad-lg esc-q" aria-label="Bloco do segmento">
+<sc-if value="{{ v.isTO }}" hint-placeholder-val="{{ true }}"><h1 class="esc-trans">Agora, algumas perguntas sobre o chão de fábrica.</h1></sc-if>
+<sc-if value="{{ v.isCC }}" hint-placeholder-val="{{ false }}"><h1 class="esc-trans">Agora, algumas perguntas sobre projetos e obras.</h1></sc-if>
+<div class="esc-q__nav">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" icon-before="arrowLeft" on-click="{{ back }}">Voltar</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="primary" icon-after="arrowRight" on-click="{{ next }}">Próxima</x-import>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- 3b. Perguntas com nota: o QuestionCard do design system -->
+<sc-if value="{{ v.isQ }}" hint-placeholder-val="{{ false }}">
+<div class="esc-screen esc-qstage {{ v.anim }}">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 540px; height: 540px; top: 50%; left: 72%; transform: translate(-50%, -50%);"></div>
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 440px; height: 440px; top: 30%; left: 20%; transform: translate(-50%, -50%);"></div>
+<x-import component-from-global-scope="Escudo.QuestionCard" function-name="{{ q.chip }}" question="{{ q.text }}" hint="{{ q.hint }}" allow-n-a="{{ q.na }}" step="{{ q.n }}" total="{{ v.total }}" value="{{ q.value }}" on-change="{{ pick }}" on-back="{{ back }}" on-next="{{ next }}" next-label="{{ q.nextLabel }}"></x-import>
+</div>
+</sc-if>
+
+<!-- 5. Resultado -->
+<sc-if value="{{ v.isResult }}" hint-placeholder-val="{{ false }}">
+<div class="esc-screen esc-sections {{ v.anim }}">
+
+<section class="esc-sec" aria-labelledby="t-resultado">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 560px; height: 560px; top: 60%; left: 70%; transform: translate(-50%, -50%);"></div>
+<div class="esc-head">
+<p class="esc-overline">RESULTADO</p>
+<h1 class="esc-display" id="t-resultado">O resultado da sua empresa</h1>
+</div>
+<x-import component-from-global-scope="Escudo.GlassPanel" padding="lg">
+<div class="esc-score-row">
+<p class="esc-score-num"><span class="esc-sr">Nota geral: </span>{{ res.score }}<span aria-hidden="true">/100</span></p>
+<x-import component-from-global-scope="Escudo.RiskBadge" band="{{ res.band }}"></x-import>
+</div>
+<p class="esc-band-msg">{{ res.bandMsg }}</p>
+<sc-if value="{{ res.hasBlind }}" hint-placeholder-val="{{ true }}">
+<p class="esc-blind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg><span>{{ res.blindText }}</span></p>
+</sc-if>
+</x-import>
+</section>
+
+<section class="esc-sec" aria-labelledby="t-prioridades">
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 520px; height: 520px; top: 55%; left: 0%;"></div>
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 460px; height: 460px; top: 40%; right: 0%;"></div>
+<h2 class="esc-h1" id="t-prioridades">Por onde começar</h2>
+<ol class="esc-cards esc-cards--3">
+<sc-for list="{{ res.prios }}" as="p" hint-placeholder-count="3">
+<li class="esc-reveal" style="--i: {{ $index }};">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<div class="esc-prio-head"><span class="esc-step__num" aria-hidden="true">{{ p.n }}</span><span class="esc-chip">{{ p.chip }}</span></div>
+<h3 class="esc-h3">{{ p.title }}</h3>
+<p class="esc-prio-risk">{{ p.risk }}</p>
+<p class="esc-prio-action">{{ p.action }}</p>
+<div class="esc-card__foot">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#" icon-after="arrowRight" aria-label="{{ p.guideLabel }}">Ver no guia</x-import>
+</div>
+</x-import>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section class="esc-sec" aria-labelledby="t-areas">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 560px; height: 560px; top: 60%; left: 50%; transform: translate(-50%, -50%);"></div>
+<div class="esc-head">
+<h2 class="esc-h1" id="t-areas">Nota por área</h2>
+<p class="esc-body">As áreas seguem o NIST Cybersecurity Framework 2.0.</p>
+</div>
+<x-import component-from-global-scope="Escudo.GlassPanel" padding="lg">
+<ul class="esc-scores">
+<sc-for list="{{ res.areas }}" as="a" hint-placeholder-count="6">
+<li>
+<x-import component-from-global-scope="Escudo.ScoreBar" label="{{ a.label }}" score="{{ a.score }}"></x-import>
+<p class="esc-area-note">{{ a.note }}</p>
+</li>
+</sc-for>
+</ul>
+</x-import>
+</section>
+
+<section class="esc-sec esc-endnote" aria-label="Próximos passos">
+<div class="esc-actions">
+<x-import component-from-global-scope="Escudo.Button" variant="primary" size="lg">Baixar relatório (PDF)</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="secondary" size="lg" href="#">Ver o guia completo</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" size="lg" on-click="{{ restart }}">Refazer o diagnóstico</x-import>
+</div>
+<p class="esc-small">Este diagnóstico é educativo e não substitui uma auditoria de segurança.</p>
+</section>
+
+</div>
+</sc-if>
+
+<!-- Feedback, logo abaixo do resultado (e os estados "enviado" e "erro" na prancheta 6) -->
+<sc-if value="{{ v.showFb }}" hint-placeholder-val="{{ false }}">
+<div class="esc-screen esc-fbs">
+<sc-for list="{{ fbBlocks }}" as="fb" hint-placeholder-count="1">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="section" padding="lg" aria-labelledby="{{ fb.hid }}">
+<div class="esc-fb">
+<h2 class="esc-h2" id="{{ fb.hid }}">Sua opinião ajuda o projeto</h2>
+
+<sc-if value="{{ fb.sent }}" hint-placeholder-val="{{ false }}">
+<p class="esc-msg esc-msg--ok" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Obrigado! Sua resposta ajuda a avaliar o projeto.</span></p>
+</sc-if>
+
+<sc-if value="{{ fb.form }}" hint-placeholder-val="{{ true }}">
+<fieldset>
+<legend>O resultado foi útil para a sua empresa?</legend>
+<div class="esc-choices esc-choices--scale">
+<sc-for list="{{ fb.f1 }}" as="o" hint-placeholder-count="5">
+<label class="esc-opt {{ o.cls }}"><input type="radio" class="esc-opt__input" name="{{ fb.n1 }}" value="{{ o.label }}" checked="{{ o.checked }}" onChange="{{ o.pick }}"><span class="esc-opt__dot" aria-hidden="true"></span><span class="esc-opt__text">{{ o.label }}</span></label>
+</sc-for>
+</div>
+</fieldset>
+<fieldset>
+<legend>Pretende adotar alguma das ações recomendadas nos próximos 30 dias?</legend>
+<div class="esc-choices">
+<sc-for list="{{ fb.f2 }}" as="o" hint-placeholder-count="3">
+<label class="esc-opt {{ o.cls }}"><input type="radio" class="esc-opt__input" name="{{ fb.n2 }}" value="{{ o.label }}" checked="{{ o.checked }}" onChange="{{ o.pick }}"><span class="esc-opt__dot" aria-hidden="true"></span><span class="esc-opt__text">{{ o.label }}</span></label>
+</sc-for>
+</div>
+</fieldset>
+<fieldset>
+<legend>Que tema você gostaria de entender melhor?</legend>
+<div class="esc-choices">
+<sc-for list="{{ fb.f3 }}" as="o" hint-placeholder-count="6">
+<label class="esc-opt {{ o.cls }}"><input type="radio" class="esc-opt__input" name="{{ fb.n3 }}" value="{{ o.label }}" checked="{{ o.checked }}" onChange="{{ o.pick }}"><span class="esc-opt__dot" aria-hidden="true"></span><span class="esc-opt__text">{{ o.label }}</span></label>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<label class="esc-check"><input type="checkbox" checked="{{ fb.consent }}" onChange="{{ fb.onConsent }}"><span>Autorizo o grupo a citar o nome da minha empresa no relatório acadêmico do projeto.</span></label>
+<sc-if value="{{ fb.consent }}" hint-placeholder-val="{{ false }}">
+<div class="esc-field">
+<label for="{{ fb.cid }}">Nome da empresa</label>
+<input class="esc-input" id="{{ fb.cid }}" type="text" autocomplete="organization" value="{{ fb.company }}" onChange="{{ fb.onCompany }}">
+</div>
+</sc-if>
+<p class="esc-small">Opcional. Sem essa autorização, guardamos só as respostas, sem nada que identifique a empresa. Saiba mais na <a class="esc-inline" href="#">política de privacidade</a>.</p>
+</div>
+<sc-if value="{{ fb.error }}" hint-placeholder-val="{{ false }}">
+<p class="esc-msg" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>Não conseguimos enviar agora. Tente de novo em alguns minutos; seu resultado continua aqui.</span></p>
+</sc-if>
+<div>
+<x-import component-from-global-scope="Escudo.Button" variant="secondary" on-click="{{ fb.send }}">Enviar</x-import>
+</div>
+</sc-if>
+</div>
+</x-import>
+</sc-for>
+</div>
+</sc-if>
+
+</main>
+
+<!-- Rodapé, igual ao da Home (na abertura e no resultado) -->
+<sc-if value="{{ v.showFooter }}" hint-placeholder-val="{{ true }}">
+<footer class="esc-footer">
+<div class="esc-footer__top">
+<div class="esc-footer__about">
+<p class="esc-brand" style="margin: 0 0 8px;">Escudo<span>4.0</span></p>
+<p class="esc-small">Escudo 4.0 é feito por estudantes de Engenharia Civil e Engenharia Mecânica da Universidade Paulista (UNIP), com orientação do professor Álvaro Martins.</p>
+<p class="esc-small">Conteúdo educativo. Não substitui consultoria nem auditoria de segurança.</p>
+</div>
+</div>
+<nav aria-label="Rodapé">
+<ul class="esc-footer__links">
+<li><a class="esc-flink" href="#">Sobre</a></li>
+<li><a class="esc-flink" href="#">Privacidade</a></li>
+<li><a class="esc-flink" href="#">Fontes</a></li>
+<li><a class="esc-flink" href="#">Instagram [@PERFIL]</a></li>
+</ul>
+</nav>
+<p class="esc-footer__end">2026 · UNIP</p>
+</footer>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light","section":"Protótipo: tema do sistema simulado"},"start":{"editor":"enum","options":["abertura","pergunta-TO3","resultado","feedback-estados"],"default":"abertura","section":"Protótipo"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  // ---------- Dados: banco de perguntas e mapa do site (textos exatos) ----------
+  _data() {
+    this.FN = { GV: 'Governar', ID: 'Identificar', PR: 'Proteger', DE: 'Detectar', RS: 'Responder', RC: 'Recuperar' };
+    this.FN_KEYS = ['GV', 'ID', 'PR', 'DE', 'RS', 'RC'];
+    this.FN_NOTE = {
+      GV: 'Quem decide e responde pela segurança', ID: 'O que a empresa tem e o que é crítico', PR: 'As barreiras do dia a dia',
+      DE: 'Perceber que algo está errado', RS: 'O que fazer no dia do ataque', RC: 'Voltar a operar'
+    };
+    this.BAND_MSG = {
+      critica: 'Exposição alta. Comece pelas 3 ações abaixo ainda esta semana.',
+      vulneravel: 'Base frágil: há lacunas que ataques comuns exploram.',
+      evolucao: 'Boa base; falta consistência em algumas áreas.',
+      boa: 'Mantenha a rotina e refaça o diagnóstico a cada 6 meses.'
+    };
+    this.PROFILE = [
+      { id: 'P1', text: 'Qual é o segmento da empresa?', opts: ['Indústria', 'Construção civil e projetos', 'Comércio', 'Escritório e serviços', 'Outro'] },
+      { id: 'P2', text: 'Quantas pessoas trabalham na empresa?', opts: ['1–9', '10–49', '50–99', '100–499', '500 ou mais'] },
+      { id: 'P3', text: 'Quem cuida da TI da empresa?', opts: ['Equipe própria', 'Empresa terceirizada', 'Uma pessoa que acumula a função', 'Ninguém'] },
+      { id: 'P4', text: 'Qual é o seu papel na empresa?', opts: ['Dono(a) ou sócio(a)', 'Gestor(a)', 'TI', 'Outro'] }
+    ];
+    var Q = function (id, fn, w, text, risk, action, title, guide, hint, na) {
+      return { id: id, fn: fn, w: w, text: text, risk: risk, action: action, title: title, guide: guide, hint: hint || '', na: !!na };
+    };
+    this.GEN = [
+      Q('GV1', 'GV', 2, 'Existe uma pessoa responsável pela segurança da informação, mesmo que acumule outra função?', 'Ninguém define prioridades nem responde quando algo dá errado.', 'Nomeie um responsável. Pela LGPD, a empresa também precisa de um encarregado de dados ou, se for de pequeno porte, ao menos de um canal de contato para os titulares.', 'Defina um responsável pela segurança', 'Governança e LGPD'),
+      Q('GV2', 'GV', 2, 'A empresa tem regras escritas sobre o uso de computadores, e-mail, senhas e celulares?', 'Cada pessoa age do seu jeito, e não há base para orientar nem cobrar.', 'Escreva uma política de 1 a 2 páginas com base no checklist da ANPD e colete a ciência de todos.', 'Escreva as regras de uso', 'Governança e LGPD'),
+      Q('GV3', 'GV', 2, 'A empresa sabe quais dados pessoais guarda (de clientes, funcionários e fornecedores), para quê e onde?', 'Não dá para proteger, apagar ou informar o titular sobre o que não se conhece.', 'Monte uma planilha com: dado, finalidade, onde fica, quem acessa e por quanto tempo.', 'Mapeie os dados pessoais', 'Governança e LGPD', 'Dados pessoais são qualquer informação que identifique uma pessoa: nome, CPF, telefone, foto, biometria.'),
+      Q('ID1', 'ID', 2, 'Existe uma lista atualizada dos equipamentos e sistemas da empresa (computadores, celulares, servidores, serviços em nuvem)?', 'Equipamentos esquecidos ficam sem atualização e viram porta de entrada.', 'Liste tudo numa planilha com responsável e data da última atualização; revise a cada 6 meses.', 'Liste equipamentos e sistemas', 'Riscos e ativos', 'Pode ser uma planilha simples. O importante é saber o que existe e quem cuida de cada coisa.'),
+      Q('ID2', 'ID', 2, 'A empresa sabe quais sistemas e informações parariam a operação se ficassem fora do ar?', 'O esforço vai para o lugar errado, e o essencial fica sem proteção extra.', 'Escolha os 3 a 5 itens críticos e priorize backup e acesso restrito para eles.', 'Descubra o que é crítico', 'Riscos e ativos'),
+      Q('PR1', 'PR', 2, 'Cada pessoa usa o próprio usuário e senha, sem logins compartilhados?', 'Não dá para saber quem fez o quê, e uma senha vazada abre tudo.', 'Crie um usuário por pessoa e adote um gerenciador de senhas.', 'Acabe com os logins compartilhados', 'Boas práticas'),
+      Q('PR2', 'PR', 3, 'O e-mail e os sistemas importantes exigem verificação em duas etapas?', 'Uma senha roubada por phishing basta para invadir a conta.', 'Ative a verificação em duas etapas primeiro no e-mail, depois no banco e nos sistemas de gestão.', 'Ligue a verificação em duas etapas', 'Boas práticas', 'Além da senha, a pessoa confirma o acesso com um código no celular ou num aplicativo autenticador.'),
+      Q('PR3', 'PR', 3, 'Os funcionários recebem orientação sobre golpes (phishing, boleto falso, falso suporte técnico) pelo menos uma vez por ano?', 'O golpe mais comum entra pelo e-mail ou pelo WhatsApp, não por falha técnica.', 'Faça uma conversa de 30 minutos com exemplos reais, usando os materiais do site e a Cartilha do CERT.br.', 'Treine a equipe contra golpes', 'Boas práticas'),
+      Q('PR4', 'PR', 2, 'Os computadores e sistemas são atualizados com regularidade e têm antivírus ativo?', 'Falhas já conhecidas e corrigidas pelo fabricante continuam abertas.', 'Ative as atualizações automáticas e confira todo mês se o antivírus está ligado.', 'Mantenha tudo atualizado', 'Boas práticas'),
+      Q('PR5', 'PR', 2, 'Quando alguém sai da empresa, os acessos dessa pessoa são removidos no mesmo dia?', 'Ex-funcionários e ex-fornecedores continuam entrando nos sistemas.', 'Tenha uma lista de desligamento: e-mail, sistemas, nuvem, Wi-Fi, chaves e crachás.', 'Remova acessos de quem sai', 'Boas práticas'),
+      Q('PR6', 'PR', 3, 'Há backup automático dos dados importantes, com uma cópia fora do escritório ou desconectada da rede?', 'Um ransomware ou um disco queimado apaga anos de trabalho.', 'Siga a regra 3-2-1: 3 cópias, em 2 tipos de mídia, com 1 fora da empresa ou desconectada.', 'Tenha um backup fora da empresa', 'Backup e continuidade', 'Uma cópia fora da empresa ou desconectada da rede sobrevive a incêndio, roubo e ransomware.'),
+      Q('DE1', 'DE', 2, 'Alguém acompanha os alertas de segurança (antivírus, e-mail, login feito de lugar estranho)?', 'Um invasor pode ficar semanas na rede sem ser notado.', 'Defina quem recebe os alertas e reserve 15 minutos por semana para revisá-los.', 'Acompanhe os alertas', 'Sinais de ataque', 'Por exemplo: o aviso do e-mail de que alguém entrou na conta a partir de outro país.'),
+      Q('DE2', 'DE', 2, 'Os funcionários sabem a quem avisar quando clicam num link suspeito ou notam algo estranho?', 'Por medo ou desconhecimento, o problema só aparece quando já está grande.', 'Divulgue um contato único e deixe claro que avisar rápido nunca gera punição.', 'Crie um canal para avisar', 'Sinais de ataque'),
+      Q('RS1', 'RS', 2, 'Existe um plano simples para um ataque (ransomware, conta invadida, vazamento) que diga quem chamar, o que desligar e quem decide?', 'Decisões no improviso aumentam o estrago e o tempo parado.', 'Escreva uma página com os contatos (TI, banco, seguradora, advogado) e os primeiros passos.', 'Escreva um plano para o dia do ataque', 'Incidentes e LGPD'),
+      Q('RS2', 'RS', 2, 'A empresa sabe que um incidente com dados pessoais que possa causar risco ou dano relevante precisa ser comunicado à ANPD e aos titulares?', 'Sanções e dano à reputação por comunicar tarde ou não comunicar.', 'Registre no plano o prazo de 3 dias úteis a partir do conhecimento do incidente (o dobro para pequeno porte) e o link do formulário da ANPD.', 'Saiba quando comunicar a ANPD', 'Incidentes e LGPD'),
+      Q('RC1', 'RC', 2, 'A restauração do backup foi testada nos últimos 12 meses?', 'Muitas empresas só descobrem que o backup falha no dia em que precisam dele.', 'A cada 6 meses, restaure uma pasta e um sistema de teste e anote quanto tempo levou.', 'Teste a restauração do backup', 'Backup e continuidade'),
+      Q('RC2', 'RC', 2, 'A empresa sabe por quanto tempo aguenta ficar sem os sistemas principais e como voltaria a operar?', 'A parada se estende porque ninguém sabe o que religar primeiro.', 'Defina a ordem de retorno dos sistemas e uma forma manual de trabalhar enquanto isso.', 'Planeje a volta à operação', 'Backup e continuidade')
+    ];
+    this.BLOCKS = {
+      TO: [
+        Q('TO1', 'PR', 3, 'As máquinas conectadas (CLPs, IHMs, supervisório/SCADA, robôs) ficam numa rede separada da rede do escritório?', 'Um vírus que chega por e-mail no escritório alcança a linha de produção.', 'Separe as redes com firewall ou VLAN e libere só a comunicação necessária (zonas e conduítes da IEC 62443).', 'Separe a rede das máquinas', 'Indústria 4.0', 'CLP é o computador que comanda a máquina; IHM é a tela do operador; SCADA é o sistema que monitora a planta.'),
+        Q('TO2', 'PR', 3, 'A senha de fábrica dos equipamentos industriais e IoT (CLPs, IHMs, câmeras, roteadores, sensores) foi trocada?', 'Senhas padrão são públicas e testadas automaticamente por atacantes.', 'Troque todas e registre as novas num local de acesso restrito.', 'Troque as senhas de fábrica', 'Indústria 4.0'),
+        Q('TO3', 'PR', 3, 'O acesso remoto de fornecedores e integradores às máquinas só é liberado quando necessário, com login individual e registro?', 'Um programa de acesso remoto sempre ligado é uma porta aberta permanente.', 'Desligue o acesso quando não estiver em uso e libere sob pedido, com data e responsável.', 'Controle o acesso remoto de fornecedores', 'Indústria 4.0', 'Integradores são as empresas que instalam e dão manutenção nas máquinas e na automação.', true),
+        Q('TO4', 'ID', 2, 'Os computadores do chão de fábrica usam sistemas que ainda recebem atualizações do fabricante, ou os antigos ficam isolados da rede?', 'Sistemas sem suporte, como versões antigas do Windows, têm falhas que nunca serão corrigidas.', 'Liste esses computadores e isole da rede os que não podem ser trocados.', 'Isole os computadores sem suporte', 'Indústria 4.0', 'Sistema sem suporte é o que o fabricante não atualiza mais, como versões antigas do Windows.'),
+        Q('TO5', 'PR', 2, 'O uso de pendrives e notebooks externos nas máquinas é controlado?', 'Mídia removível é uma via clássica de infecção em redes industriais, como no caso Stuxnet.', 'Bloqueie as portas USB sem uso e passe arquivos por um computador com antivírus antes.', 'Controle pendrives nas máquinas', 'Indústria 4.0'),
+        Q('TO6', 'RC', 3, 'Existe cópia dos programas das máquinas (lógica dos CLPs, receitas, parâmetros) guardada fora delas?', 'Se a máquina for apagada ou trocada, a produção para até alguém reprogramar do zero.', 'Guarde cópias com data e versão num local que tenha backup.', 'Guarde cópia dos programas das máquinas', 'Indústria 4.0', 'É o programa que faz a máquina funcionar do jeito certo: lógica do CLP, receitas e ajustes de parâmetros.'),
+        Q('TO7', 'RS', 2, 'A equipe saberia operar em modo manual ou seguro se a rede ou o supervisório parassem?', 'Uma queda de rede vira parada total da fábrica.', 'Escreva e treine o procedimento manual das linhas críticas.', 'Treine o modo manual', 'Indústria 4.0')
+      ],
+      CC: [
+        Q('CC1', 'PR', 2, 'Os arquivos de projeto (BIM, CAD, memoriais) ficam num local central, com controle de acesso e histórico de versões?', 'Versões espalhadas em pendrives e e-mails se perdem, vazam ou levam à obra executada com o projeto errado.', 'Centralize num servidor ou numa nuvem com permissão por pasta e histórico ativado.', 'Centralize os arquivos de projeto', 'Projetos e obras', 'BIM é o modelo digital da obra com os dados do projeto; CAD são os desenhos técnicos.'),
+        Q('CC2', 'PR', 2, 'Os projetos são enviados a clientes e parceiros por links com senha ou prazo de validade, e não como anexos ou links abertos?', 'Um link aberto encaminhado expõe o projeto a qualquer pessoa.', 'Use links com senha e validade e revogue o acesso quando o trabalho acabar.', 'Compartilhe projetos com senha e validade', 'Projetos e obras'),
+        Q('CC3', 'PR', 2, 'Os equipamentos de obra conectados (drones, câmeras, estações totais, tablets de campo) têm senha trocada e software atualizado?', 'Equipamentos de campo viram acesso fácil à rede ou aos dados da obra.', 'Inclua esses equipamentos na lista de ativos (ID1) e troque as senhas padrão.', 'Proteja os equipamentos de obra', 'Projetos e obras', '', true),
+        Q('CC4', 'GV', 2, 'Os dados pessoais coletados na obra (documentos de trabalhadores, fotos, biometria de acesso ao canteiro) ficam com acesso restrito e só pelo tempo necessário?', 'Biometria é dado pessoal sensível pela LGPD, e um vazamento gera responsabilidade para a empresa.', 'Restrinja o acesso, defina o prazo de descarte e informe os trabalhadores sobre o uso dos dados.', 'Proteja os dados dos trabalhadores', 'Projetos e obras')
+      ]
+    };
+    this.QMAP = {};
+    var all = this.GEN.concat(this.BLOCKS.TO, this.BLOCKS.CC);
+    for (var i = 0; i < all.length; i++) this.QMAP[all[i].id] = all[i];
+    // Respostas de exemplo (Indústria, 10–49 pessoas): várias faixas e alguns "Não sei". As notas saem do cálculo.
+    this.SAMPLE = {
+      P1: 'Indústria', P2: '10–49', P3: 'Empresa terceirizada', P4: 'Dono(a) ou sócio(a)',
+      GV1: 'sim', GV2: 'sim', GV3: 'parcial', ID1: 'parcial', ID2: 'sim',
+      PR1: 'sim', PR2: 'nao', PR3: 'parcial', PR4: 'sim', PR5: 'sim', PR6: 'parcial',
+      DE1: 'nao', DE2: 'parcial', RS1: 'parcial', RS2: 'sim', RC1: 'nao-sei', RC2: 'parcial',
+      TO1: 'nao-sei', TO2: 'nao', TO3: 'na', TO4: 'nao-sei', TO5: 'parcial', TO6: 'nao', TO7: 'parcial'
+    };
+  }
+
+  _block(a) {
+    if (a.P1 === 'Indústria') return 'TO';
+    if (a.P1 === 'Construção civil e projetos') return 'CC';
+    return null;
+  }
+
+  // Sequência de telas: perfil (4) → gerais (17) → [transição + bloco do segmento]
+  _steps(a) {
+    var s = [];
+    for (var i = 0; i < this.PROFILE.length; i++) s.push({ kind: 'perfil', id: this.PROFILE[i].id, idx: i });
+    for (var j = 0; j < this.GEN.length; j++) s.push({ kind: 'q', id: this.GEN[j].id });
+    var b = this._block(a);
+    if (b) {
+      s.push({ kind: 'trans', id: b });
+      for (var k = 0; k < this.BLOCKS[b].length; k++) s.push({ kind: 'q', id: this.BLOCKS[b][k].id });
+    }
+    return s;
+  }
+
+  _emptyFb() { return { f1: null, f2: null, f3: null, consent: false, company: '', status: 'idle' }; }
+
+  _startState(start) {
+    var st = { pos: -1, answers: {}, fb: this._emptyFb(), phase: '', dir: 'f' };
+    if (start === 'resultado' || start === 'pergunta-TO3' || start === 'feedback-estados') st.answers = Object.assign({}, this.SAMPLE);
+    var steps = this._steps(st.answers);
+    if (start === 'resultado' || start === 'feedback-estados') st.pos = steps.length;
+    if (start === 'pergunta-TO3') { for (var i = 0; i < steps.length; i++) if (steps[i].id === 'TO3') st.pos = i; }
+    return st;
+  }
+
+  _s() { return Object.assign({}, this._initState, this.state || {}); }
+
+  // ---------- Cálculo (regras do banco) ----------
+  _calc(a) {
+    var self = this;
+    var b = this._block(a);
+    var qs = this.GEN.concat(b ? this.BLOCKS[b] : []);
+    var sum = {};
+    this.FN_KEYS.forEach(function (k) { sum[k] = { pv: 0, p: 0 }; });
+    var gaps = [];
+    var blind = 0;
+    qs.forEach(function (q, i) {
+      var ans = a[q.id];
+      if (!ans || ans === 'na') return; // "Não se aplica" sai do cálculo
+      var v = ans === 'sim' ? 1 : ans === 'parcial' ? 0.5 : 0;
+      if (ans === 'nao-sei') blind++;
+      sum[q.fn].pv += q.w * v;
+      sum[q.fn].p += q.w;
+      var pr = q.w * (1 - v);
+      if (pr > 0) gaps.push({ q: q, pr: pr, order: i });
+    });
+    var raw = this.FN_KEYS.map(function (k) { return sum[k].p ? (sum[k].pv / sum[k].p) * 100 : 0; });
+    var overall = Math.round(raw.reduce(function (x, y) { return x + y; }, 0) / raw.length);
+    // Prioridade = peso × (1 − valor); empate: maior peso, depois a que vem primeiro no questionário
+    gaps.sort(function (x, y) { return (y.pr - x.pr) || (y.q.w - x.q.w) || (x.order - y.order); });
+    var bandFor = window.Escudo && window.Escudo.bandFor ? window.Escudo.bandFor : function (n) { return n < 40 ? 'critica' : n < 60 ? 'vulneravel' : n < 80 ? 'evolucao' : 'boa'; };
+    var band = bandFor(overall);
+    return {
+      score: overall,
+      band: band,
+      bandMsg: this.BAND_MSG[band],
+      hasBlind: blind > 0,
+      blindText: 'Você respondeu "Não sei" em ' + blind + (blind === 1 ? ' pergunta' : ' perguntas') + '. Descobrir essas respostas é o primeiro passo.',
+      prios: gaps.slice(0, 3).map(function (g, i) {
+        return {
+          n: i + 1, chip: self.FN[g.q.fn] + ' · ' + g.q.id, title: g.q.title, risk: g.q.risk, action: g.q.action,
+          guideLabel: 'Ver no guia: ' + g.q.guide
+        };
+      }),
+      areas: this.FN_KEYS.map(function (k, i) { return { label: self.FN[k], score: Math.round(raw[i]), note: self.FN_NOTE[k] }; })
+    };
+  }
+
+  // ---------- Navegação entre telas ----------
+  _go(pos, dir, extra) {
+    var self = this;
+    clearTimeout(this._goT);
+    if (!this._motionOK) { this.setState(Object.assign({ pos: pos, phase: '' }, extra || {})); return; }
+    this.setState({ phase: 'out', dir: dir });
+    this._goT = setTimeout(function () {
+      self._flip = !self._flip;
+      self.setState(Object.assign({ pos: pos, phase: self._flip ? 'in1' : 'in2', dir: dir }, extra || {}));
+    }, 160);
+  }
+
+  _setAnswer(id, v) {
+    var a = Object.assign({}, this._s().answers);
+    a[id] = v;
+    this.setState({ answers: a });
+  }
+
+  _init() {
+    if (this._ready) return;
+    this._ready = true;
+    var R = window.React;
+    var self = this;
+    this._data();
+    this.r = { root: R.createRef(), main: R.createRef(), theme: R.createRef(), circuit: R.createRef() };
+    var mm = function (q) { return window.matchMedia ? window.matchMedia(q) : null; };
+    this._mqDark = mm('(prefers-color-scheme: dark)');
+    var rm = mm('(prefers-reduced-motion: reduce)');
+    this._motionOK = !(rm && rm.matches);
+    this._uid = Math.random().toString(36).slice(2, 7);
+    this._popId = 'esc-tema-' + this._uid;
+    this._initState = this._startState(this.props.start || 'abertura');
+
+    // Fluxo
+    this._start = function () { self._go(0, 'f'); };
+    this._loadSample = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var a = Object.assign({}, self.SAMPLE);
+      self._go(self._steps(a).length, 'f', { answers: a, fb: self._emptyFb() });
+    };
+    this._next = function () {
+      var s = self._s();
+      var st = self._steps(s.answers)[s.pos];
+      if (!st) return;
+      if (st.kind !== 'trans' && !s.answers[st.id]) return;
+      self._go(s.pos + 1, 'f');
+    };
+    this._back = function () { self._go(self._s().pos - 1, 'b'); };
+    this._pick = function (v) {
+      var s = self._s();
+      var st = self._steps(s.answers)[s.pos];
+      if (st) self._setAnswer(st.id, v);
+    };
+    this._restart = function () { self._go(-1, 'b', { answers: {}, fb: self._emptyFb() }); };
+    this._setFb = function (patch) { self.setState({ fb: Object.assign({}, self._s().fb, patch) }); };
+
+    // Seletor de tema em menu suspenso (igual ao da Home)
+    this._viaKey = false;
+    this._setChoice = function (v) {
+      if (self._viaKey) { self.setState({ choice: v }); return; }
+      self.setState({ choice: v });
+      self._closeTheme(true);
+    };
+    this._toggleTheme = function () { self.setState({ themeOpen: !(self.state && self.state.themeOpen) }); };
+    this._closeTheme = function (focusBtn) {
+      if (!(self.state && self.state.themeOpen)) return;
+      self.setState({ themeOpen: false });
+      if (focusBtn) {
+        var w = self.r.theme.current;
+        var btn = w ? w.querySelector('.esc-theme-btn') : null;
+        if (btn) btn.focus();
+      }
+    };
+    this._onThemeKey = function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); self._closeTheme(true); return; }
+      self._viaKey = true;
+    };
+    this._onThemePointer = function () { self._viaKey = false; };
+    this._onThemeBlur = function (e) {
+      var nx = e.relatedTarget;
+      if (nx && !e.currentTarget.contains(nx)) self._closeTheme(false);
+    };
+
+    // Fundo: cursor, toque e rolagem (igual à Home)
+    this._ptr = null;
+    this._onMove = function (e) {
+      self._ptr = { x: e.clientX, y: e.clientY };
+      if (e.pointerType === 'mouse') { self._lit(1); self._cardSpot(e); }
+      self._queue();
+    };
+    this._onDown = function (e) {
+      self._ptr = { x: e.clientX, y: e.clientY };
+      self._queue();
+      if (e.pointerType !== 'mouse') {
+        self._lit(1);
+        clearTimeout(self._touchT);
+        self._touchT = setTimeout(function () { self._lit(0); }, 1400);
+      }
+    };
+    this._onLeave = function (e) { if (e.pointerType === 'mouse') self._lit(0); };
+    this._onOver = function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.esc-overline') : null;
+      if (t && self._motionOK) self._scramble(t);
+    };
+    this._onScroll = function () { self._queue(); };
+    // Links que ainda apontam para "#" não devem levar a página para o topo
+    this._onRootClick = function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#"]') : null;
+      if (a) e.preventDefault();
+    };
+  }
+
+  _choice() { var s = this.state || {}; return s.choice || 'system'; }
+  _systemTheme() {
+    var p = this.props.theme;
+    if (p === 'light' || p === 'dark') return p;
+    return this._mqDark && this._mqDark.matches ? 'dark' : 'light';
+  }
+
+  _lit(v) { var el = this.r.circuit.current; if (el) el.style.setProperty('--lit', String(v)); }
+  _queue() {
+    var self = this;
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(function () { self._raf = 0; self._frame(); });
+  }
+  _frame() {
+    var el = this.r.circuit.current;
+    if (!el) return;
+    if (this._motionOK) el.style.setProperty('--py', Math.round((window.scrollY || 0) * 0.12) + 'px');
+    if (this._ptr) {
+      var rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', Math.round(this._ptr.x - rect.left) + 'px');
+      el.style.setProperty('--my', Math.round(this._ptr.y - rect.top) + 'px');
+    }
+  }
+  _cardSpot(e) {
+    var card = e.target && e.target.closest ? e.target.closest('.esc-cards .esc-glass') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--cx', Math.round(e.clientX - r.left) + 'px');
+    card.style.setProperty('--cy', Math.round(e.clientY - r.top) + 'px');
+  }
+  _scramble(el) {
+    var node = el.firstChild;
+    if (!node || node.nodeType !== 3 || el._escScr) return;
+    var orig = node.nodeValue;
+    var chars = '0123456789ABCDEF#$%&*+<>/';
+    var start = performance.now();
+    el._escScr = true;
+    var step = function (now) {
+      var p = Math.min(1, (now - start) / 700);
+      var shown = Math.floor(p * orig.length);
+      var out = '';
+      for (var i = 0; i < orig.length; i++) {
+        var ch = orig[i];
+        out += (i < shown || ch === ' ' || ch === '·') ? ch : chars[(Math.random() * chars.length) | 0];
+      }
+      node.nodeValue = out;
+      if (p < 1) requestAnimationFrame(step);
+      else { node.nodeValue = orig; el._escScr = false; }
+    };
+    requestAnimationFrame(step);
+  }
+
+  _screenEntered() {
+    var self = this;
+    var main = this.r.main.current;
+    if (!main) return;
+    if (this._mountedOnce) {
+      var card = main.querySelector('.esc-qstage .esc-q');
+      if (card) {
+        // Entre perguntas: só rola se o card não estiver à vista, e no máximo até o topo dele (logo abaixo do menu)
+        var nav = this.r.root.current ? this.r.root.current.querySelector('.esc-nav-wrap') : null;
+        var offset = (nav ? nav.getBoundingClientRect().bottom : 84) + 16;
+        var top = card.getBoundingClientRect().top;
+        if (top < offset || top > window.innerHeight * 0.6) {
+          window.scrollTo(0, Math.max(0, window.scrollY + top - offset));
+        }
+      } else {
+        window.scrollTo(0, 0);
+      }
+      main.focus({ preventScroll: true });
+    }
+    if (this._motionOK) main.querySelectorAll('.esc-overline').forEach(function (o) { self._scramble(o); });
+  }
+
+  componentDidMount() {
+    this._init();
+    var self = this;
+    this._onScheme = function () { if (self._choice() === 'system') self.forceUpdate(); };
+    if (this._mqDark && this._mqDark.addEventListener) this._mqDark.addEventListener('change', this._onScheme);
+    this._onDocPointer = function (e) {
+      var w = self.r.theme.current;
+      if (self.state && self.state.themeOpen && w && !w.contains(e.target)) self._closeTheme(false);
+    };
+    document.addEventListener('pointerdown', this._onDocPointer);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._queue();
+    this._lastPos = this._s().pos;
+    this._lastThemeOpen = false;
+    this._screenEntered();
+    this._mountedOnce = true;
+  }
+
+  componentDidUpdate() {
+    // Compara com o último valor guardado aqui: só uma troca de tela volta ao topo
+    var s = this._s();
+    if (this._lastPos !== s.pos) {
+      this._lastPos = s.pos;
+      this._screenEntered();
+    }
+    var openNow = !!(this.state && this.state.themeOpen);
+    var was = this._lastThemeOpen;
+    this._lastThemeOpen = openNow;
+    if (!was && openNow) {
+      var w = this.r.theme.current;
+      var opt = w ? w.querySelector('.esc-theme-pop [aria-checked="true"]') : null;
+      if (opt) opt.focus();
+    }
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('pointerdown', this._onDocPointer);
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._mqDark && this._mqDark.removeEventListener) this._mqDark.removeEventListener('change', this._onScheme);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    clearTimeout(this._touchT);
+    clearTimeout(this._goT);
+  }
+
+  _fbView(fb, uid, set) {
+    var mk = function (field, vals) {
+      return vals.map(function (val) {
+        var on = fb[field] === val;
+        return { label: String(val), checked: on, cls: on ? 'is-checked' : '', pick: function () { var p = {}; p[field] = val; set(p); } };
+      });
+    };
+    return {
+      hid: 'fb-t-' + uid, cid: 'fb-empresa-' + uid, n1: 'fb-f1-' + uid, n2: 'fb-f2-' + uid, n3: 'fb-f3-' + uid,
+      sent: fb.status === 'sent', form: fb.status !== 'sent', error: fb.status === 'error',
+      f1: mk('f1', [1, 2, 3, 4, 5]),
+      f2: mk('f2', ['Sim', 'Talvez', 'Não']),
+      f3: mk('f3', ['Golpes e phishing', 'Senhas e acessos', 'Backup', 'LGPD', 'Segurança industrial', 'Outro']),
+      consent: !!fb.consent,
+      company: fb.company || '',
+      onConsent: function (e) { set({ consent: e.target.checked }); },
+      onCompany: function (e) { set({ company: e.target.value }); },
+      send: function () { set({ status: 'sent' }); }
+    };
+  }
+
+  renderVals() {
+    this._init();
+    var self = this;
+    var s = this._s();
+    var steps = this._steps(s.answers);
+    var fbStates = this.props.start === 'feedback-estados';
+    var screen = fbStates ? 'fbstates' : s.pos < 0 ? 'abertura' : s.pos >= steps.length ? 'resultado' : steps[s.pos].kind;
+    var st = steps[s.pos] || null;
+    var blk = this._block(s.answers);
+    var total = 17 + (blk === 'TO' ? 7 : blk === 'CC' ? 4 : 0);
+    var isQScreen = screen === 'perfil' || screen === 'trans' || screen === 'q';
+
+    var anim = '';
+    if (s.phase === 'out') anim = 'esc-out-' + s.dir;
+    else if (s.phase) anim = 'esc-in-' + s.dir + '-' + s.phase.slice(2);
+
+    var v = {
+      isAbertura: screen === 'abertura', isPerfil: screen === 'perfil', isTrans: screen === 'trans', isQ: screen === 'q',
+      isResult: screen === 'resultado', showFb: screen === 'resultado' || fbStates,
+      showNav: !fbStates, showFooter: screen === 'abertura' || screen === 'resultado',
+      isTO: blk === 'TO', isCC: blk === 'CC', total: total, anim: anim,
+      mainCls: isQScreen ? 'esc-main--q' : ''
+    };
+
+    var perfil = { n: 1, pct: '25%', text: '', name: '', opts: [], nextDisabled: true };
+    if (screen === 'perfil') {
+      var p = this.PROFILE[st.idx];
+      var cur = s.answers[p.id] || null;
+      perfil = {
+        n: st.idx + 1, pct: ((st.idx + 1) / 4 * 100) + '%', text: p.text, name: 'perfil-' + p.id + '-' + this._uid,
+        nextDisabled: !cur,
+        opts: p.opts.map(function (o) {
+          return { label: o, checked: cur === o, cls: cur === o ? 'is-checked' : '', pick: function () { self._setAnswer(p.id, o); } };
+        })
+      };
+    }
+
+    var q = { chip: '', text: '', hint: '', na: false, n: 1, value: '', nextLabel: 'Próxima' };
+    if (screen === 'q') {
+      var qq = this.QMAP[st.id];
+      var n = 0;
+      for (var i = 0; i <= s.pos; i++) if (steps[i].kind === 'q') n++;
+      q = {
+        chip: this.FN[qq.fn] + ' · ' + qq.id, text: qq.text, hint: qq.hint, na: qq.na, n: n,
+        value: s.answers[qq.id] || '', nextLabel: n === total ? 'Ver resultado' : 'Próxima'
+      };
+    }
+
+    var res = { score: 0, band: 'critica', bandMsg: '', hasBlind: false, blindText: '', prios: [], areas: [] };
+    if (screen === 'resultado' || fbStates) res = this._calc(s.answers);
+
+    var fbBlocks = [];
+    if (fbStates) {
+      var noop = function () {};
+      var demo = { f1: 4, f2: 'Sim', f3: 'Backup', consent: false, company: '' };
+      fbBlocks = [
+        this._fbView(Object.assign({}, demo, { status: 'sent' }), this._uid + 'a', noop),
+        this._fbView(Object.assign({}, demo, { status: 'error' }), this._uid + 'b', noop)
+      ];
+    } else if (screen === 'resultado') {
+      fbBlocks = [this._fbView(s.fb, this._uid, this._setFb)];
+    }
+
+    var choice = this._choice();
+    var theme = choice === 'system' ? this._systemTheme() : choice;
+    var E = window.Escudo;
+    var h = window.React.createElement;
+    var names = { system: 'Sistema', light: 'Claro', dark: 'Escuro' };
+    var open = !!s.themeOpen;
+    var btnLabel = 'Tema: ' + names[choice];
+    var navActions = E && E.ThemeToggle ? h('div', {
+      className: 'esc-theme', ref: this.r.theme,
+      onKeyDown: this._onThemeKey, onPointerDown: this._onThemePointer, onBlur: this._onThemeBlur
+    },
+      h('button', {
+        type: 'button', className: 'esc-theme-btn esc-focusable', 'aria-label': btnLabel, title: btnLabel,
+        'aria-expanded': open ? 'true' : 'false', 'aria-controls': this._popId, onClick: this._toggleTheme
+      }, h(E.Icon, { name: theme === 'dark' ? 'moon' : 'sun', size: 20 })),
+      h('div', { id: this._popId, className: 'esc-theme-pop', hidden: !open },
+        h(E.ThemeToggle, { value: choice, onChange: this._setChoice, label: 'Tema' })
+      )
+    ) : null;
+
+    return {
+      theme: theme, r: this.r, v: v, perfil: perfil, q: q, res: res, fbBlocks: fbBlocks,
+      start: this._start, loadSample: this._loadSample, next: this._next, back: this._back, pick: this._pick, restart: this._restart,
+      onMove: this._onMove, onDown: this._onDown, onLeave: this._onLeave, onOver: this._onOver, onRootClick: this._onRootClick,
+      navActions: navActions,
+      links: [
+        { label: 'Início', href: '#inicio' },
+        { label: 'Riscos', href: '#riscos' },
+        { label: 'Guia', href: '#guia' },
+        { label: 'Cartilha', href: '#cartilha' },
+        { label: 'Sobre', href: '#sobre' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

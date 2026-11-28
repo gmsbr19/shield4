@@ -1,0 +1,27 @@
+<!-- @dsCard group="Diagnóstico" height=640 subtitle="Pergunta PR2 com dica e resposta Parcial selecionada" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>QuestionCard</title>
+<style>
+  .stage { display: flex; justify-content: center; padding: var(--space-6); min-height: 640px; box-sizing: border-box; }
+  .stage > * { width: 100%; }
+</style>
+</head>
+<body>
+<div id="root" class="esc-ambient"></div>
+<script>
+  var E = window.Escudo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'stage' },
+      h(E.QuestionCard, {
+        id: 'PR2', functionName: 'Proteger', step: 9, total: 24,
+        question: 'O e-mail e os sistemas importantes exigem verificação em duas etapas?',
+        hint: 'Além da senha, a pessoa confirma o acesso com um código no celular ou um aplicativo autenticador.',
+        defaultValue: 'parcial',
+        onBack: function () {}, onNext: function () {}
+      })
+    )
+  );
+</script>
+</body>
+</html>

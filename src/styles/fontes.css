@@ -1,0 +1,8 @@
+/* Liga as fontes do next/font (servidas pelo próprio site) às variáveis que o CSS copiado usa.
+ * O home.css declara --font-sans/--font-mono em .esc-root com o nome "IBM Plex Sans"; o next/font
+ * registra a fonte com outro nome. .esc-root.esc-root tem especificidade maior e vence sem editar o home.css. */
+html:root,
+.esc-root.esc-root {
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

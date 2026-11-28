@@ -1,0 +1,28 @@
+<!-- @dsCard group="Superfícies" height=300 subtitle="Card padrão, card clicável e vidro forte sobre o fundo com brilhos" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>GlassPanel</title>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); padding: var(--space-6); box-sizing: border-box; min-height: 300px; align-items: start; }
+  .over { margin: 0 0 var(--space-2); font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  h3 { margin: 0 0 var(--space-2); font: 600 20px/1.35 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
+  p { margin: 0; font: 400 15px/1.55 var(--font-sans); color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div id="root" class="esc-ambient"></div>
+<script>
+  var E = window.Escudo, h = React.createElement;
+  function card(props, over, title, text) {
+    return h(E.GlassPanel, props, h('p', { className: 'over' }, over), h('h3', null, title), h('p', null, text));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'grid' },
+      card({ as: 'article' }, 'Proteger', 'Verificação em duas etapas', 'Uma senha roubada por phishing basta para invadir a conta. O código no celular fecha essa porta.'),
+      card({ as: 'article', interactive: true }, 'Indústria 4.0', 'Rede da fábrica separada', 'Um vírus que chega por e-mail no escritório não deve alcançar a linha de produção.'),
+      card({ as: 'aside', level: 'strong' }, 'Vidro forte', 'Para o que fica por cima', 'Menu fixo, gaveta do celular e diálogos usam surface-glass-strong com blur-lg.')
+    )
+  );
+</script>
+</body>
+</html>

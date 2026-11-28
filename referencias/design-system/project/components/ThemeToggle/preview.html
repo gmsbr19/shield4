@@ -1,0 +1,21 @@
+<!-- @dsCard group="Ações" height=140 subtitle="Com rótulos e compacto (menu)" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ThemeToggle</title>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; padding: var(--space-6); min-height: 140px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="root" class="esc-ambient"></div>
+<script>
+  var E = window.Escudo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'row' },
+      h(E.ThemeToggle, { defaultValue: 'system' }),
+      h(E.ThemeToggle, { compact: true, defaultValue: 'dark' })
+    )
+  );
+</script>
+</body>
+</html>

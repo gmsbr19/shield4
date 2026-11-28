@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Escudo 4.0 · Segurança digital na Indústria 4.0</title>
+<meta name="description" content="Entenda os riscos digitais da indústria conectada e descubra, em 5 minutos, onde a sua empresa precisa de atenção.">
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/escudo/components/bundle.css">
+<script src="ds/escudo/components/bundle.js"></script>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="esc-root" data-theme="{{ theme }}" ref="{{ r.root }}" onPointerMove="{{ onMove }}" onPointerDown="{{ onDown }}" onPointerLeave="{{ onLeave }}" onPointerOver="{{ onOver }}" style="font-family: var(--font-sans); color: var(--ink);">
+
+<!-- Fundo: trilhas de circuito. Uma camada fraca sempre visível e uma camada em ciano que acende perto do cursor ou do toque. -->
+<div class="esc-circuit" aria-hidden="true" ref="{{ r.circuit }}">
+<svg class="esc-circuit__base" focusable="false">
+<defs>
+<!-- Núcleo: chip e trilhas internas (não cruzam a borda do ladrilho) -->
+<g id="esc-trace-core" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="440" y="250" width="56" height="40" rx="4"></rect>
+<path d="M452 250V240M468 250V240M484 250V240M452 290V300M468 290V300M484 290V300"></path>
+<path d="M468 240V200L500 168H580"></path>
+<path d="M484 300V340L516 372H640"></path>
+<path d="M440 270H380L356 294V330"></path>
+<g fill="currentColor" stroke="none">
+<circle cx="580" cy="168" r="2.5"></circle><circle cx="640" cy="372" r="2.5"></circle><circle cx="356" cy="330" r="2.5"></circle>
+<circle cx="600" cy="470" r="1.5"></circle>
+</g>
+</g>
+<!-- Ladrilho completo: núcleo e trilhas que continuam no ladrilho vizinho -->
+<g id="esc-trace" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+<use href="#esc-trace-core"></use>
+<path d="M0 80H140L172 112H300"></path>
+<path d="M720 80H660L628 48V0"></path>
+<path d="M628 600V560L596 528H520"></path>
+<path d="M210 600V470L242 438V360"></path>
+<path d="M210 0V36"></path>
+<path d="M0 420H60L84 444H130"></path>
+<path d="M720 420H690"></path>
+<g fill="currentColor" stroke="none">
+<circle cx="300" cy="112" r="2.5"></circle><circle cx="520" cy="528" r="2.5"></circle><circle cx="242" cy="360" r="2.5"></circle><circle cx="210" cy="36" r="2.5"></circle><circle cx="130" cy="444" r="2.5"></circle><circle cx="690" cy="420" r="2.5"></circle>
+<circle cx="90" cy="250" r="1.5"></circle><circle cx="330" cy="560" r="1.5"></circle>
+</g>
+</g>
+<!-- Duas grades de tamanhos diferentes, a segunda espelhada: a repetição fica difícil de perceber -->
+<pattern id="esc-circ-a" width="720" height="600" patternUnits="userSpaceOnUse"><use href="#esc-trace" style="color: var(--circuit-ink);"></use></pattern>
+<pattern id="esc-circ-b" width="1040" height="880" patternUnits="userSpaceOnUse" patternTransform="translate(1100 380) scale(-1 1)"><use href="#esc-trace-core" style="color: var(--circuit-ink);"></use></pattern>
+<pattern id="esc-circ-lit-a" width="720" height="600" patternUnits="userSpaceOnUse"><use href="#esc-trace" style="color: var(--accent-ink);"></use></pattern>
+<pattern id="esc-circ-lit-b" width="1040" height="880" patternUnits="userSpaceOnUse" patternTransform="translate(1100 380) scale(-1 1)"><use href="#esc-trace-core" style="color: var(--accent-ink);"></use></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#esc-circ-a)"></rect>
+<rect width="100%" height="100%" fill="url(#esc-circ-b)"></rect>
+</svg>
+<svg class="esc-circuit__lit" focusable="false"><rect width="100%" height="100%" fill="url(#esc-circ-lit-a)"></rect><rect width="100%" height="100%" fill="url(#esc-circ-lit-b)"></rect></svg>
+</div>
+
+<x-import component-from-global-scope="Escudo.NavBar" links="{{ links }}" cta="{{ cta }}" actions="{{ navActions }}" home-href="#inicio" style="position: sticky; top: 12px; z-index: 50; display: block;"></x-import>
+
+<main class="esc-main" id="conteudo">
+
+<!-- 1. Abertura -->
+<section class="esc-sec {{ c.hero }}" id="inicio" data-sec="hero" ref="{{ r.hero }}" aria-labelledby="t-abertura">
+<div class="esc-hero">
+<div class="esc-hero__text">
+<p class="esc-overline esc-reveal" style="--i: 0;">SEGURANÇA DIGITAL NA INDÚSTRIA 4.0</p>
+<h1 class="esc-display-xl esc-reveal" id="t-abertura" style="--i: 1;">Máquinas conectadas, riscos conectados.</h1>
+<p class="esc-lead esc-reveal" style="--i: 2;">Na Indústria 4.0, máquinas, sensores e sistemas trocam dados o tempo todo. Isso traz eficiência e também abre novas portas para golpes e ataques. Aqui você entende esses riscos e descobre, em 5 minutos, onde a sua empresa precisa de atenção.</p>
+<div class="esc-reveal" style="--i: 3; display: flex; flex-direction: column; gap: 16px; margin-top: 8px;">
+<div class="esc-row">
+<x-import component-from-global-scope="Escudo.Button" variant="primary" size="lg" href="#/diagnostico" icon-after="arrowRight">Fazer o diagnóstico</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="secondary" size="lg" href="#/riscos">Entender os riscos</x-import>
+</div>
+<p class="esc-hero__note">Gratuito, anônimo e sem cadastro.</p>
+</div>
+</div>
+<div class="esc-hero__art esc-reveal" style="--i: 2; position: relative;">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 560px; height: 560px; top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+<img class="esc-illus" src="/_blob/d70f60fd942cb687a22256261b6b95b6" width="691" height="408" alt="" style="max-width: 691px;">
+</div>
+</div>
+</section>
+
+<!-- 2. O que muda -->
+<section class="esc-sec {{ c.muda }}" id="o-que-muda" data-sec="muda" ref="{{ r.muda }}" aria-labelledby="t-muda">
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 520px; height: 520px; top: 55%; left: -6%;"></div>
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 460px; height: 460px; top: 40%; right: -4%;"></div>
+<div class="esc-head">
+<p class="esc-overline esc-reveal" style="--i: 0;">INDÚSTRIA 4.0</p>
+<h2 class="esc-h1 esc-reveal" id="t-muda" style="--i: 1;">O que muda quando tudo está conectado</h2>
+</div>
+<ul class="esc-cards esc-cards--3">
+<li class="esc-reveal" style="--i: 2;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<h3 class="esc-h3">A fábrica entrou na rede</h3>
+<p class="esc-body">Máquinas que antes funcionavam isoladas agora conversam com o escritório, com a nuvem e com fornecedores. Cada conexão nova é uma porta que precisa de chave.</p>
+</x-import>
+</li>
+<li class="esc-reveal" style="--i: 3;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<h3 class="esc-h3">Um clique pode parar a produção</h3>
+<p class="esc-body">Muitos ataques começam com uma pessoa: um e-mail falso, um link, uma senha repetida. Se a rede do escritório encosta na da fábrica, o problema chega à linha de produção.</p>
+</x-import>
+</li>
+<li class="esc-reveal" style="--i: 4;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<h3 class="esc-h3">Dados viraram responsabilidade</h3>
+<p class="esc-body">Projetos, receitas de produção e dados de clientes e funcionários têm valor. A LGPD exige que a empresa proteja os dados pessoais que guarda.</p>
+</x-import>
+</li>
+</ul>
+<div class="esc-reveal" style="--i: 5; margin-left: -24px;">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/riscos" icon-after="arrowRight">Entender os riscos</x-import>
+</div>
+</section>
+
+<!-- 3. Como funciona o diagnóstico -->
+<section class="esc-sec {{ c.diag }}" id="como-funciona" data-sec="diag" ref="{{ r.diag }}" aria-labelledby="t-diag">
+<div class="esc-head">
+<p class="esc-overline esc-reveal" style="--i: 0;">DIAGNÓSTICO</p>
+<h2 class="esc-h1 esc-reveal" id="t-diag" style="--i: 1;">Descubra em 5 minutos onde está a sua empresa</h2>
+<p class="esc-lead esc-reveal" style="--i: 2;">Perguntas simples, pensadas para gestores e donos, não para especialistas em TI.</p>
+</div>
+<div class="esc-diag">
+<div class="esc-diag__art esc-reveal" style="--i: 3; position: relative;">
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 460px; height: 460px; top: 50%; left: 40%; transform: translate(-50%, -50%);"></div>
+<img class="esc-illus" src="/_blob/e2cc81ddae804dfa85b2efbedc50311d" width="475" height="383" alt="" style="max-width: 475px;">
+</div>
+<div class="esc-diag__panel esc-reveal" style="--i: 4; position: relative;">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 520px; height: 520px; top: 50%; left: 60%; transform: translate(-50%, -50%);"></div>
+<x-import component-from-global-scope="Escudo.GlassPanel" padding="lg">
+<ol class="esc-steps">
+<li class="esc-step">
+<span class="esc-step__num" aria-hidden="true">1</span>
+<div class="esc-step__text">
+<h3 class="esc-h3">Responda de 17 a 24 perguntas</h3>
+<p class="esc-body">Sobre regras, equipamentos, acessos e backup. Indústria e construção recebem perguntas específicas do setor.</p>
+</div>
+</li>
+<li class="esc-step">
+<span class="esc-step__num" aria-hidden="true">2</span>
+<div class="esc-step__text">
+<h3 class="esc-h3">Veja a nota de cada área</h3>
+<p class="esc-body">São seis áreas, as mesmas do NIST Cybersecurity Framework 2.0: Governar, Identificar, Proteger, Detectar, Responder e Recuperar.</p>
+</div>
+</li>
+<li class="esc-step">
+<span class="esc-step__num" aria-hidden="true">3</span>
+<div class="esc-step__text">
+<h3 class="esc-h3">Saiba o que fazer primeiro</h3>
+<p class="esc-body">As 3 prioridades da sua empresa, cada uma com uma ação simples e barata, e um relatório em PDF.</p>
+</div>
+</li>
+</ol>
+<div class="esc-panel-foot">
+<p class="esc-small">Baseado no NIST CSF 2.0 e no guia de segurança da ANPD para pequenas empresas. O diagnóstico é educativo e não substitui uma auditoria.</p>
+<x-import component-from-global-scope="Escudo.Button" variant="primary" href="#/diagnostico" icon-after="arrowRight">Fazer o diagnóstico</x-import>
+</div>
+</x-import>
+</div>
+</div>
+</section>
+
+<!-- 4. Por onde começar -->
+<section class="esc-sec {{ c.comecar }}" id="por-onde-comecar" data-sec="comecar" ref="{{ r.comecar }}" aria-labelledby="t-comecar">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 520px; height: 520px; top: 50%; left: 30%;"></div>
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 480px; height: 480px; top: 35%; right: 6%;"></div>
+<div class="esc-head">
+<p class="esc-overline esc-reveal" style="--i: 0;">GUIA</p>
+<h2 class="esc-h1 esc-reveal" id="t-comecar" style="--i: 1;">Quatro cuidados que já fazem diferença</h2>
+</div>
+<ul class="esc-cards esc-cards--4">
+<li class="esc-reveal" style="--i: 2;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"></path></svg></span>
+<h3 class="esc-h3">Desconfie antes de clicar</h3>
+<p class="esc-body">Boleto falso, falso suporte técnico, mensagem urgente do "chefe": golpes chegam por e-mail e WhatsApp.</p>
+<div class="esc-card__foot">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/guia#boas-praticas" icon-after="arrowRight" aria-label="Ver no guia: Boas práticas">Ver no guia</x-import>
+</div>
+</x-import>
+</li>
+<li class="esc-reveal" style="--i: 3;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path><path d="m9.5 10 1.75 1.75L14.5 8.5"></path></svg></span>
+<h3 class="esc-h3">Ligue a verificação em duas etapas</h3>
+<p class="esc-body">Com um código no celular, uma senha vazada deixa de bastar para invadir a conta.</p>
+<div class="esc-card__foot">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/guia#boas-praticas" icon-after="arrowRight" aria-label="Ver no guia: Boas práticas">Ver no guia</x-import>
+</div>
+</x-import>
+</li>
+<li class="esc-reveal" style="--i: 4;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span>
+<h3 class="esc-h3">Tenha uma cópia fora da empresa</h3>
+<p class="esc-body">Regra 3-2-1: três cópias, em dois tipos de mídia, uma fora da empresa ou desconectada.</p>
+<div class="esc-card__foot">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/guia#backup" icon-after="arrowRight" aria-label="Ver no guia: Backup e continuidade">Ver no guia</x-import>
+</div>
+</x-import>
+</li>
+<li class="esc-reveal" style="--i: 5;">
+<x-import component-from-global-scope="Escudo.GlassPanel" as="article" padding="md">
+<span class="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg></span>
+<h3 class="esc-h3">Separe a rede da fábrica</h3>
+<p class="esc-body">Máquinas numa rede própria impedem que um vírus do escritório chegue à produção.</p>
+<div class="esc-card__foot">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/guia#industria" icon-after="arrowRight" aria-label="Ver no guia: Indústria 4.0">Ver no guia</x-import>
+</div>
+</x-import>
+</li>
+</ul>
+</section>
+
+<!-- 5. Cartilha -->
+<section class="esc-sec {{ c.cartilha }}" id="cartilha" data-sec="cartilha" ref="{{ r.cartilha }}" aria-labelledby="t-cartilha">
+<div class="esc-glow esc-glow--1" aria-hidden="true" style="width: 560px; height: 560px; top: 50%; right: 4%; transform: translateY(-50%);"></div>
+<div class="esc-glow esc-glow--2" aria-hidden="true" style="width: 420px; height: 420px; top: 20%; left: 8%;"></div>
+<div class="esc-reveal" style="--i: 0;">
+<x-import component-from-global-scope="Escudo.GlassPanel" padding="lg">
+<div class="esc-band">
+<div class="esc-band__text">
+<h2 class="esc-h2" id="t-cartilha">Leve as orientações para a sua equipe</h2>
+<p class="esc-body" style="max-width: 560px;">Uma cartilha em PDF, para imprimir ou mandar no grupo do trabalho, com os cuidados mais importantes em linguagem direta.</p>
+<div style="margin-top: 8px;">
+<x-import component-from-global-scope="Escudo.Button" variant="secondary" size="lg" href="#/cartilha">Baixar a cartilha (PDF)</x-import>
+</div>
+</div>
+<img class="esc-illus" src="/_blob/2d4002ce51f264ad7f820d4935a98585" width="713" height="342" alt="" style="max-width: 713px;">
+</div>
+</x-import>
+</div>
+</section>
+
+<!-- 6. Sobre o projeto -->
+<section class="esc-sec {{ c.sobre }}" id="sobre-o-projeto" data-sec="sobre" ref="{{ r.sobre }}" aria-label="Sobre o projeto">
+<div class="esc-about">
+<p class="esc-lead esc-reveal" style="--i: 0;">Somos estudantes de Engenharia da UNIP.</p>
+<div class="esc-row esc-reveal" style="--i: 1;">
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#/sobre" icon-after="arrowRight">Conheça o projeto</x-import>
+<x-import component-from-global-scope="Escudo.Button" variant="ghost" href="#instagram">Siga no Instagram [@PERFIL]</x-import>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="esc-footer">
+<div class="esc-footer__top">
+<div class="esc-footer__about">
+<p class="esc-brand" style="margin: 0 0 8px;">Escudo<span>4.0</span></p>
+<p class="esc-small">Escudo 4.0 é feito por estudantes de Engenharia Civil e Engenharia Mecânica da Universidade Paulista (UNIP), com orientação do professor Álvaro Martins.</p>
+<p class="esc-small">Conteúdo educativo. Não substitui consultoria nem auditoria de segurança.</p>
+</div>
+</div>
+<nav aria-label="Rodapé">
+<ul class="esc-footer__links">
+<li><a class="esc-flink" href="#/sobre">Sobre</a></li>
+<li><a class="esc-flink" href="#/privacidade">Privacidade</a></li>
+<li><a class="esc-flink" href="#/fontes">Fontes</a></li>
+<li><a class="esc-flink" href="#instagram">Instagram [@PERFIL]</a></li>
+</ul>
+</nav>
+<p class="esc-footer__end">2026 · UNIP</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark","auto"],"default":"light","section":"Protótipo: tema do sistema simulado"},"menuOpen":{"editor":"boolean","default":false,"section":"Protótipo"},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  _init() {
+    if (this._ready) return;
+    this._ready = true;
+    var R = window.React;
+    this._keys = ['hero', 'muda', 'diag', 'comecar', 'cartilha', 'sobre'];
+    this.r = { root: R.createRef() };
+    for (var i = 0; i < this._keys.length; i++) { this.r[this._keys[i]] = R.createRef(); }
+    var mm = function (q) { return window.matchMedia ? window.matchMedia(q) : null; };
+    this._mqDark = mm('(prefers-color-scheme: dark)');
+    var rm = mm('(prefers-reduced-motion: reduce)');
+    this._armable = !(rm && rm.matches) && typeof window.IntersectionObserver === 'function';
+    this.r.theme = R.createRef();
+    this.r.circuit = R.createRef();
+    this._motionOK = !(rm && rm.matches);
+    this._ptr = null;
+    // Cursor, toque e rolagem: tudo passa por um quadro de animação só.
+    this._onMove = function (e) {
+      self._ptr = { x: e.clientX, y: e.clientY };
+      if (e.pointerType === 'mouse') { self._lit(1); self._cardSpot(e); }
+      self._queue();
+    };
+    this._onDown = function (e) {
+      self._ptr = { x: e.clientX, y: e.clientY };
+      self._queue();
+      if (e.pointerType !== 'mouse') {
+        self._lit(1);
+        clearTimeout(self._touchT);
+        self._touchT = setTimeout(function () { self._lit(0); }, 1400);
+      }
+    };
+    this._onLeave = function (e) { if (e.pointerType === 'mouse') self._lit(0); };
+    this._onOver = function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('.esc-overline') : null;
+      if (t && self._motionOK) self._scramble(t);
+    };
+    this._onScroll = function () { self._queue(); };
+    this._popId = 'esc-tema-' + Math.random().toString(36).slice(2, 8);
+    var self = this;
+    this._viaKey = false;
+    // Escolha pelo mouse ou toque fecha o menu; pelas setas do teclado ele fica aberto (Esc fecha).
+    this._setChoice = function (v) {
+      if (self._viaKey) { self.setState({ choice: v }); return; }
+      self.setState({ choice: v });
+      self._closeTheme(true);
+    };
+    this._toggleTheme = function () { self.setState({ themeOpen: !(self.state && self.state.themeOpen) }); };
+    this._closeTheme = function (focusBtn) {
+      if (!(self.state && self.state.themeOpen)) return;
+      self.setState({ themeOpen: false });
+      if (focusBtn) {
+        var w = self.r.theme.current;
+        var b = w ? w.querySelector('.esc-theme-btn') : null;
+        if (b) b.focus();
+      }
+    };
+    this._onThemeKey = function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); self._closeTheme(true); return; }
+      self._viaKey = true;
+    };
+    this._onThemePointer = function () { self._viaKey = false; };
+    this._onThemeBlur = function (e) {
+      var next = e.relatedTarget;
+      if (next && !e.currentTarget.contains(next)) self._closeTheme(false);
+    };
+  }
+
+  // Padrão: Sistema. Nas pranchetas, a prop theme simula o tema do sistema (auto = o do aparelho).
+  _choice() {
+    var s = this.state || {};
+    return s.choice || 'system';
+  }
+
+  _systemTheme() {
+    var p = this.props.theme;
+    if (p === 'light' || p === 'dark') return p;
+    return this._mqDark && this._mqDark.matches ? 'dark' : 'light';
+  }
+
+  _lit(v) {
+    var el = this.r.circuit.current;
+    if (el) el.style.setProperty('--lit', String(v));
+  }
+
+  _queue() {
+    var self = this;
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(function () { self._raf = 0; self._frame(); });
+  }
+
+  _frame() {
+    var el = this.r.circuit.current;
+    if (!el) return;
+    if (this._motionOK) el.style.setProperty('--py', Math.round((window.scrollY || 0) * 0.12) + 'px');
+    if (this._ptr) {
+      var rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', Math.round(this._ptr.x - rect.left) + 'px');
+      el.style.setProperty('--my', Math.round(this._ptr.y - rect.top) + 'px');
+    }
+  }
+
+  _cardSpot(e) {
+    var card = e.target && e.target.closest ? e.target.closest('.esc-cards .esc-glass') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--cx', Math.round(e.clientX - r.left) + 'px');
+    card.style.setProperty('--cy', Math.round(e.clientY - r.top) + 'px');
+  }
+
+  // Sobrelinha "decifrada": caracteres aleatórios viram o texto real, da esquerda para a direita.
+  _scramble(el) {
+    var node = el.firstChild;
+    if (!node || node.nodeType !== 3 || el._escScr) return;
+    var orig = node.nodeValue;
+    var chars = '0123456789ABCDEF#$%&*+<>/';
+    var start = performance.now();
+    var dur = 700;
+    el._escScr = true;
+    var step = function (now) {
+      var p = Math.min(1, (now - start) / dur);
+      var shown = Math.floor(p * orig.length);
+      var out = '';
+      for (var i = 0; i < orig.length; i++) {
+        var ch = orig[i];
+        out += (i < shown || ch === ' ' || ch === '·') ? ch : chars[(Math.random() * chars.length) | 0];
+      }
+      node.nodeValue = out;
+      if (p < 1) requestAnimationFrame(step);
+      else { node.nodeValue = orig; el._escScr = false; }
+    };
+    requestAnimationFrame(step);
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    var was = prevState && prevState.themeOpen;
+    if (!was && this.state && this.state.themeOpen) {
+      var w = this.r.theme.current;
+      var opt = w ? w.querySelector('.esc-theme-pop [aria-checked="true"]') : null;
+      if (opt) opt.focus();
+    }
+  }
+
+  componentDidMount() {
+    this._init();
+    var self = this;
+    this._onScheme = function () { if (self._choice() === 'system') self.forceUpdate(); };
+    if (this._mqDark && this._mqDark.addEventListener) this._mqDark.addEventListener('change', this._onScheme);
+    if (this._armable) {
+      this._io = new IntersectionObserver(function (entries) {
+        var seen = Object.assign({}, (self.state && self.state.seen) || {});
+        var changed = false;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var k = e.target.getAttribute('data-sec');
+          if (k && !seen[k]) {
+            seen[k] = true; changed = true;
+            if (self._motionOK) e.target.querySelectorAll('.esc-overline').forEach(function (o) { self._scramble(o); });
+          }
+          self._io.unobserve(e.target);
+        });
+        if (changed) self.setState({ seen: seen });
+      }, { threshold: 0.12 });
+      this._keys.forEach(function (k) { var el = self.r[k].current; if (el) self._io.observe(el); });
+      this._fallback = setTimeout(function () { self.setState({ revealAll: true }); }, 3000);
+    }
+    if (this.props.menuOpen === true) this._openMenu(0);
+    this._onDocPointer = function (e) {
+      var w = self.r.theme.current;
+      if (self.state && self.state.themeOpen && w && !w.contains(e.target)) self._closeTheme(false);
+    };
+    document.addEventListener('pointerdown', this._onDocPointer);
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._queue();
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('pointerdown', this._onDocPointer);
+    window.removeEventListener('scroll', this._onScroll);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    clearTimeout(this._touchT);
+    if (this._mqDark && this._mqDark.removeEventListener) this._mqDark.removeEventListener('change', this._onScheme);
+    if (this._io) this._io.disconnect();
+    clearTimeout(this._fallback);
+    clearTimeout(this._menuTimer);
+  }
+
+  _openMenu(n) {
+    var self = this;
+    var root = this.r.root.current;
+    var btn = root ? root.querySelector('.esc-nav__menu-btn') : null;
+    if (btn) { if (btn.getAttribute('aria-expanded') !== 'true') btn.click(); return; }
+    if (n < 40) this._menuTimer = setTimeout(function () { self._openMenu(n + 1); }, 100);
+  }
+
+  renderVals() {
+    this._init();
+    var s = this.state || {};
+    var choice = this._choice();
+    var theme = choice === 'system' ? this._systemTheme() : choice;
+    var armed = this._armable && !s.revealAll;
+    var seen = s.seen || {};
+    var c = {};
+    for (var i = 0; i < this._keys.length; i++) {
+      var k = this._keys[i];
+      c[k] = armed && !seen[k] ? 'esc-await' : '';
+    }
+    var E = window.Escudo;
+    var h = window.React.createElement;
+    var names = { system: 'Sistema', light: 'Claro', dark: 'Escuro' };
+    var open = !!s.themeOpen;
+    var btnLabel = 'Tema: ' + names[choice];
+    // Seletor de tema em menu suspenso: o botão mostra o tema em uso (sol ou lua), inclusive com Sistema.
+    var navActions = E && E.ThemeToggle ? h('div', {
+      className: 'esc-theme', ref: this.r.theme,
+      onKeyDown: this._onThemeKey, onPointerDown: this._onThemePointer, onBlur: this._onThemeBlur
+    },
+      h('button', {
+        type: 'button', className: 'esc-theme-btn esc-focusable',
+        'aria-label': btnLabel, title: btnLabel,
+        'aria-expanded': open ? 'true' : 'false', 'aria-controls': this._popId,
+        onClick: this._toggleTheme
+      }, h(E.Icon, { name: theme === 'dark' ? 'moon' : 'sun', size: 20 })),
+      h('div', { id: this._popId, className: 'esc-theme-pop', hidden: !open },
+        h(E.ThemeToggle, { value: choice, onChange: this._setChoice, label: 'Tema' })
+      )
+    ) : null;
+    return {
+      theme: theme,
+      choice: choice,
+      c: c,
+      r: this.r,
+      setChoice: this._setChoice,
+      onMove: this._onMove,
+      onDown: this._onDown,
+      onLeave: this._onLeave,
+      onOver: this._onOver,
+      navActions: navActions,
+      links: [
+        { label: 'Início', href: '#inicio', current: true },
+        { label: 'Riscos', href: '#/riscos' },
+        { label: 'Guia', href: '#/guia' },
+        { label: 'Cartilha', href: '#/cartilha' },
+        { label: 'Sobre', href: '#/sobre' }
+      ],
+      cta: { label: 'Fazer o diagnóstico', href: '#/diagnostico' }
+    };
+  }
+}
+</script>
+</body>
+</html>

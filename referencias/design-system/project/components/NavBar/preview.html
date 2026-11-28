@@ -1,0 +1,30 @@
+<!-- @dsCard group="Navegação" height=150 width=1100 subtitle="Desktop; abaixo de 860px os links vão para a gaveta" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>NavBar</title>
+<style>
+  .stage { padding: var(--space-6) var(--space-6) var(--space-8); min-height: 150px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="root" class="esc-ambient"></div>
+<script>
+  var E = window.Escudo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'stage' },
+      h(E.NavBar, {
+        links: [
+          { label: 'Início', href: '#inicio', current: true },
+          { label: 'Riscos', href: '#riscos' },
+          { label: 'Guia', href: '#guia' },
+          { label: 'Cartilha', href: '#cartilha' },
+          { label: 'Sobre', href: '#sobre' }
+        ],
+        cta: { label: 'Fazer o diagnóstico', href: '#diagnostico' },
+        actions: h(E.ThemeToggle, { compact: true })
+      })
+    )
+  );
+</script>
+</body>
+</html>
