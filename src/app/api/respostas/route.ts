@@ -1,5 +1,5 @@
 // Recebe as respostas do diagnóstico e o feedback. Valida o corpo com zod e guarda só o que o esquema permite.
-// Não lê cabeçalhos (IP, navegador) e não registra a requisição.
+// Não lê cabeçalhos (IP, navegador) e não registra a requisição; em caso de falha, o log mostra só o motivo.
 import { armazenamento } from '@/lib/armazenamento';
 import { calcular } from '@/lib/diagnostico/calculo';
 import { esquemaEnvio } from '@/lib/diagnostico/envio';
@@ -43,7 +43,9 @@ export async function POST(request: Request): Promise<Response> {
       const { id, f1, f2, f3, consentimento, empresa } = r.data;
       await armazenamento.salvarFeedback({ id, data, f1, f2, f3, ...(consentimento && empresa ? { empresa } : {}) });
     }
-  } catch {
+  } catch (err) {
+    // Só o motivo da falha (configuração, planilha fora do ar); nenhum dado da pessoa entra no log.
+    console.error('[api/respostas] não foi possível guardar:', err instanceof Error ? err.message : 'erro desconhecido');
     return Response.json({ erro: 'não foi possível guardar' }, { status: 503 });
   }
   return new Response(null, { status: 204 });

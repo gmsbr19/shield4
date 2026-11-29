@@ -16,7 +16,6 @@ export function Rodape() {
           <li><a className="esc-flink" href="/sobre">Sobre</a></li>
           <li><a className="esc-flink" href="/privacidade">Privacidade</a></li>
           <li><a className="esc-flink" href="/sobre#fontes">Fontes</a></li>
-          <li><a className="esc-flink" href="#instagram">Instagram [@PERFIL]</a></li>
         </ul>
       </nav>
       <p className="esc-footer__end">2026 · UNIP</p>

@@ -2,6 +2,8 @@
 
 Site do projeto de extensão da UNIP sobre segurança digital na Indústria 4.0, com o diagnóstico de cibersegurança para empresas.
 
+No ar em https://shield4.vercel.app.
+
 Feito em Next.js (App Router) com TypeScript, a partir dos protótipos aprovados no Claude Design. As páginas de conteúdo são estáticas; só o diagnóstico roda no navegador.
 
 ## Como rodar
@@ -34,7 +36,8 @@ Em desenvolvimento, a abertura do diagnóstico mostra o link "Ver exemplo de res
 | `src/components/` | Componentes do design system (`escudo/`, iguais ao protótipo), menu e fundo (`EscRoot.tsx`), rodapé e o diagnóstico. |
 | `src/content/` | Textos e dados: `diagnostico/perguntas.ts`, `diagnostico/textos.ts` e `site.ts`. |
 | `src/lib/diagnostico/` | Cálculo das notas, validação do envio, sessão no navegador e o PDF. |
-| `src/lib/armazenamento/` | Onde as respostas são guardadas (ainda provisório; veja Pendências). |
+| `src/lib/armazenamento/` | Onde as respostas são guardadas: a planilha do Google Sheets (veja "Guardar as respostas no Google Sheets"). |
+| `google-sheets/` | `Codigo.gs`, o Apps Script que fica dentro da planilha e grava as respostas. |
 | `src/styles/` | CSS copiado dos protótipos (`escudo/`, sem alterações), `paginas.css` (páginas sem protótipo) e a ligação das fontes. |
 
 ## Como editar os textos
@@ -60,7 +63,7 @@ Esses arquivos são conferidos contra o banco de perguntas e o mapa do site em `
 1. Crie um repositório no GitHub e envie este projeto (`git push`).
 2. Entre em [vercel.com](https://vercel.com) com a conta do GitHub e clique em **Add New… → Project**.
 3. Escolha o repositório e clique em **Import**. A Vercel reconhece o Next.js sozinha: não mude o comando de build nem a pasta de saída.
-4. Opcional: em **Environment Variables**, crie `NEXT_PUBLIC_SITE_URL` com o endereço final (por exemplo `https://escudo40.vercel.app`). Sem ela, o site usa o domínio de produção que a Vercel informa.
+4. Opcional: em **Environment Variables**, crie `NEXT_PUBLIC_SITE_URL` com o endereço final (por exemplo `https://shield4.vercel.app`). Sem ela, o site usa o domínio de produção que a Vercel informa.
 5. Clique em **Deploy** e espere terminar.
 6. No painel do projeto, abra a aba **Analytics** e clique em **Enable** para ligar a contagem de visitas (Vercel Web Analytics, sem cookies).
 7. Para trocar o endereço, vá em **Settings → Domains**. O domínio gratuito fica no formato `nome.vercel.app`.
@@ -69,23 +72,54 @@ Cada `git push` na branch principal publica uma versão nova. Push em outras bra
 
 A contagem de visitas só funciona no site publicado. Rodando no seu computador, o console mostra um erro 404 em `/_vercel/insights/script.js`, e isso é normal.
 
+## Guardar as respostas no Google Sheets
+
+As respostas do diagnóstico e do feedback vão para uma planilha do Google. Quem grava é um Apps Script dentro da própria planilha (`google-sheets/Codigo.gs`). O site chama esse script pelo servidor, com um token secreto, então o endereço e o token nunca aparecem para quem visita. Sem as duas variáveis do passo 5, o site funciona normalmente, mas não guarda nada (o log da Vercel avisa).
+
+Use uma conta Google pessoal (Gmail) do grupo. Contas de instituição, como a da UNIP, costumam bloquear a opção "Qualquer pessoa" do passo 4.
+
+1. **Crie a planilha.** No Google Drive, crie uma planilha em branco (por exemplo, "Shield 4.0 — respostas"). Compartilhe só com o grupo: ela guarda as respostas das empresas.
+2. **Cole o script.** Na planilha, abra **Extensões → Apps Script**. Apague o código de exemplo, cole todo o conteúdo de `google-sheets/Codigo.gs` e clique em **Salvar**.
+3. **Gere o token.** No topo do editor, escolha a função `configurar` e clique em **Executar**. O Google pede autorização: escolha a conta, clique em **Avançado → Acessar (não seguro)** e depois em **Permitir**. O aviso aparece porque o script é de vocês e não passou pela verificação do Google. No **Registro de execução** aparece o token: copie.
+4. **Publique como app da Web.** Clique em **Implantar → Nova implantação**, escolha o tipo **App da Web** (no ícone de engrenagem) e configure **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**. Clique em **Implantar** e copie o **URL do app da Web**, que termina em `/exec`. "Qualquer pessoa" só quer dizer que o endereço recebe chamadas; sem o token, nada é gravado.
+5. **Configure a Vercel.** No projeto, vá em **Settings → Environment Variables** e crie as duas variáveis, marcando **Production** e **Preview**:
+   - `GOOGLE_SHEETS_URL`: o URL do passo 4
+   - `GOOGLE_SHEETS_TOKEN`: o token do passo 3
+
+   Depois, em **Deployments**, abra o menu do último deploy e clique em **Redeploy**, para as variáveis passarem a valer.
+6. **Teste.** No site publicado, faça um diagnóstico até o resultado. Em alguns segundos aparece na planilha a aba **Diagnosticos** com uma linha. O feedback cria a aba **Feedback**.
+
+Para testar no seu computador, copie `.env.example` para `.env.local`, preencha as duas variáveis e rode `npm run dev`. Use uma planilha de teste, para não misturar com os dados reais.
+
+**Como a planilha fica**
+
+- **Diagnosticos:** id da rodada, data, perfil (segmento, pessoas, quem cuida da TI e papel), nota geral, faixa, nota de cada área, quantos "Não sei" e uma coluna por pergunta (GV1 a CC4) com a resposta. As perguntas que não valem para o segmento ficam vazias.
+- **Feedback:** id da rodada, data, as três respostas do feedback e o nome da empresa, só quando a pessoa autorizou.
+- O id liga o feedback à rodada. Se a pessoa voltar e mudar uma resposta, a mesma linha é atualizada, sem duplicar.
+- Não renomeie nem reordene a primeira linha: é ela que diz em que coluna vai cada dado. Para analisar, crie outras abas ou copie os dados para outra planilha.
+
+**Se algo der errado**
+
+- **Nada aparece na planilha:** abra **Logs** no projeto da Vercel e procure por `api/respostas`. A mensagem diz o motivo, por exemplo "não autorizado" (o token da Vercel não é o da planilha) ou "não é JSON" (URL errado: use o que termina em `/exec`).
+- **Mudou o `Codigo.gs`:** cole de novo no editor, vá em **Implantar → Gerenciar implantações**, edite a implantação e escolha **Nova versão**. Assim o URL continua o mesmo.
+- **Trocar o token:** em **Configurações do projeto → Propriedades do script**, apague `TOKEN`, rode `configurar` de novo e atualize a variável na Vercel.
+- **Fim do prazo de guarda** (`[DATA]` na Privacidade): apague as linhas e guarde só os números somados, como diz a política.
+
 ## Pendências
 
 ### Entre colchetes no site (aparecem assim até serem definidos)
 
 | Texto | Onde aparece |
 | --- | --- |
-| `[@PERFIL]` | Rodapé, Home (seção Sobre o projeto) e página Sobre |
 | `[E-MAIL DO PROJETO]` | Sobre e Privacidade |
 | `[DATA]` | Privacidade (prazo de guarda e última atualização) |
 | `[FERRAMENTA]` | Privacidade (medição de visitas). O site usa a Vercel Web Analytics, que não usa cookies. |
 
 ### Falta fazer ou decidir
 
-- **Link do Instagram:** os links apontam para `#instagram` (rodapé, Home e Sobre).
-- **Onde guardar as respostas (Supabase ou Google Sheets):** hoje `src/lib/armazenamento/index.ts` usa uma implementação provisória que não guarda nada (em desenvolvimento, só mostra no terminal). Para ligar um serviço, escreva outra implementação da interface `Armazenamento` e troque a exportada. Use o `id` como chave: o mesmo diagnóstico pode ser reenviado se a pessoa voltar e mudar respostas, e o feedback chega à parte com o mesmo `id`.
+- **Ligar a planilha:** o código já grava no Google Sheets; falta criar a planilha e configurar as variáveis na Vercel (veja "Guardar as respostas no Google Sheets").
+- **Privacidade:** vale a política dizer que as respostas ficam guardadas numa planilha do Google, acessível só ao grupo.
 - **Adaptar o texto das ações pela resposta de P3** (quem cuida da TI): hoje o texto é o do banco de perguntas.
-- **Domínio:** gratuito da Vercel ou próprio.
 - **Fonte "Banco de perguntas do diagnóstico"** (Sobre → Fontes): aparece sem link, porque o link do mapa do site é de um documento interno do grupo.
 
 ## Diferenças em relação ao protótipo e ao mapa do site
@@ -104,6 +138,7 @@ Onde o protótipo e o mapa do site diferem, vale o protótipo.
 - Nenhum cookie e nenhum aviso de cookies. A Vercel Web Analytics conta visitas sem identificar ninguém.
 - `/api/respostas` aceita só o que o banco de perguntas permite guardar (perfil, respostas, feedback e, com a caixa marcada, o nome da empresa). Recusa qualquer outro campo e não lê IP nem navegador.
 - O relatório em PDF é gerado no navegador e não passa pelo servidor.
+- As respostas vão para a planilha do Google do grupo pelo servidor, com um token: o navegador nunca vê o endereço do Apps Script nem o token. O script recusa envio sem o token certo, aceita só texto curto e números e grava como texto qualquer valor que pudesse virar fórmula. Se a gravação falhar, o log da Vercel mostra só o motivo, sem nenhum dado da pessoa.
 - Cabeçalhos de segurança em `next.config.ts`: Content-Security-Policy (com `frame-ancestors 'none'`), HSTS, X-Content-Type-Options, Referrer-Policy e Permissions-Policy.
 
 ## Marca

@@ -15,7 +15,7 @@ const i = (n: number) => ({ '--i': n }) as CSSProperties;
 
 const ETAPAS = [
   'Pesquisa em artigos, publicações e materiais oficiais (LGPD, ANPD, NIST, CERT.br).',
-  'Conteúdo em linguagem simples, neste site e no Instagram.',
+  'Conteúdo em linguagem simples, neste site e numa cartilha em PDF.',
   'Diagnóstico aplicado com empresas parceiras, respondido por gestores.',
   'Resultados reunidos no relatório final do projeto.',
 ];
@@ -63,9 +63,7 @@ export default function Sobre() {
             <div className="esc-reveal" style={i(1)}>
               <GlassPanel padding="lg" style={{ height: '100%' }}>
                 <div className="esc-bloco">
-                  <h2 className="esc-label">Instagram</h2>
-                  <p className="esc-body" style={{ color: 'var(--ink)' }}>Siga o projeto no Instagram: <a className="esc-inline" href="#instagram">[@PERFIL]</a></p>
-                  <h2 className="esc-label" style={{ marginTop: '16px' }}>Contato</h2>
+                  <h2 className="esc-label">Contato</h2>
                   <p className="esc-body" style={{ color: 'var(--ink)' }}>[E-MAIL DO PROJETO]</p>
                 </div>
               </GlassPanel>

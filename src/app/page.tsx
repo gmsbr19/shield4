@@ -193,7 +193,6 @@ export default function Home() {
             <p className="esc-lead esc-reveal" style={{ '--i': 0 } as CSSProperties}>Somos estudantes de Engenharia da UNIP.</p>
             <div className="esc-row esc-reveal" style={{ '--i': 1 } as CSSProperties}>
               <Button variant="ghost" href="/sobre" iconAfter="arrowRight">Conheça o projeto</Button>
-              <Button variant="ghost" href="#instagram">Siga no Instagram [@PERFIL]</Button>
             </div>
           </div>
         </Secao>
