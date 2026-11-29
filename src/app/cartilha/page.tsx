@@ -1,5 +1,5 @@
 /* Cartilha: sem protótipo. Montada com os componentes e as classes da Home e os textos do mapa do site.
- * O PDF da cartilha ainda não existe: o botão fica desativado (pendente no README). */
+ * O PDF fica em public/; o atributo download (passado por spread, fora da tipagem do Button) baixa o arquivo com nome legível. */
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: 'Cartilha',
   openGraph: { title: 'Cartilha · Shield 4.0' },
 };
+
+const PDF = '/shield-4-0-cartilha-seguranca-digital.pdf';
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties;
 
@@ -55,7 +57,7 @@ export default function Cartilha() {
                 </ul>
               </div>
               <div className="esc-panel-foot">
-                <Button variant="primary" size="lg" disabled>Baixar a cartilha (PDF, [TAMANHO])</Button>
+                <Button variant="primary" size="lg" href={PDF} {...{ download: 'Shield 4.0 - Cartilha de segurança digital.pdf' }}>Baixar a cartilha (PDF, 4,2 MB)</Button>
                 <p className="esc-small">Pode imprimir e compartilhar à vontade, citando o projeto.</p>
               </div>
             </GlassPanel>

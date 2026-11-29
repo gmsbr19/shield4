@@ -79,11 +79,9 @@ A contagem de visitas só funciona no site publicado. Rodando no seu computador,
 | `[E-MAIL DO PROJETO]` | Sobre e Privacidade |
 | `[DATA]` | Privacidade (prazo de guarda e última atualização) |
 | `[FERRAMENTA]` | Privacidade (medição de visitas). O site usa a Vercel Web Analytics, que não usa cookies. |
-| `[TAMANHO]` | Botão da Cartilha |
 
 ### Falta fazer ou decidir
 
-- **Cartilha em PDF:** ainda não existe. O botão "Baixar a cartilha" está desativado em `src/app/cartilha/page.tsx`. Quando o PDF existir, coloque-o em `public/` e troque `disabled` por `href="/arquivo.pdf"`.
 - **Link do Instagram:** os links apontam para `#instagram` (rodapé, Home e Sobre).
 - **Onde guardar as respostas (Supabase ou Google Sheets):** hoje `src/lib/armazenamento/index.ts` usa uma implementação provisória que não guarda nada (em desenvolvimento, só mostra no terminal). Para ligar um serviço, escreva outra implementação da interface `Armazenamento` e troque a exportada. Use o `id` como chave: o mesmo diagnóstico pode ser reenviado se a pessoa voltar e mudar respostas, e o feedback chega à parte com o mesmo `id`.
 - **Adaptar o texto das ações pela resposta de P3** (quem cuida da TI): hoje o texto é o do banco de perguntas.
