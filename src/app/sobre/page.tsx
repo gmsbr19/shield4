@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { GlassPanel } from '@/components/escudo';
 import { Revelacao, Secao } from '@/components/Revelar';
 import { Rodape } from '@/components/Rodape';
+import { EMAIL, GITHUB, GITHUB_ROTULO } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'Sobre',
@@ -64,7 +65,9 @@ export default function Sobre() {
               <GlassPanel padding="lg" style={{ height: '100%' }}>
                 <div className="esc-bloco">
                   <h2 className="esc-label">Contato</h2>
-                  <p className="esc-body" style={{ color: 'var(--ink)' }}>[E-MAIL DO PROJETO]</p>
+                  <p className="esc-body" style={{ color: 'var(--ink)' }}><a className="esc-inline" href={'mailto:' + EMAIL}>{EMAIL}</a></p>
+                  <h2 className="esc-label">Código aberto</h2>
+                  <p className="esc-body">O código do site é público. Lá dá para conferir o que o diagnóstico envia e o que é guardado: <a className="esc-inline" href={GITHUB}>{GITHUB_ROTULO}</a>.</p>
                 </div>
               </GlassPanel>
             </div>

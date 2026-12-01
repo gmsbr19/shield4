@@ -39,3 +39,8 @@
 .esc-texto{display:flex;flex-direction:column;gap:var(--space-6);max-width:var(--container-text);}
 .esc-texto section{display:flex;flex-direction:column;gap:var(--space-2);}
 .esc-texto .esc-body{color:var(--ink);}
+
+/* Avaliação da cartilha (Cartilha#avaliar): campo de comentário com o visual do .esc-input */
+.esc-field--largo{max-width:none;}
+.esc-input--area{min-height:120px;padding:var(--space-3) var(--space-4);resize:vertical;}
+#avaliar{scroll-margin-top:96px;}

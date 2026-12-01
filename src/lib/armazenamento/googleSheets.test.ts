@@ -3,7 +3,7 @@ import { EXEMPLO } from '@/content/diagnostico/textos';
 import { calcular, perguntasDaEmpresa } from '@/lib/diagnostico/calculo';
 import type { Resposta } from '@/lib/diagnostico/tipos';
 import { escolherArmazenamento } from './index';
-import { criarArmazenamentoGoogleSheets, linhaDiagnostico, linhaFeedback } from './googleSheets';
+import { criarArmazenamentoGoogleSheets, linhaCartilha, linhaDiagnostico, linhaFeedback } from './googleSheets';
 import type { RegistroDiagnostico } from './tipos';
 
 const ID = '3f1c2a4e-8b7d-4c6e-9a1b-2d3e4f5a6b7c';
@@ -64,6 +64,25 @@ describe('linhas da planilha', () => {
   });
 });
 
+describe('linha da cartilha', () => {
+  it('nome, cargo e empresa só aparecem quando vêm no registro', () => {
+    const base = { id: ID, data: '2026-12-01', clareza: 5, utilidade: 4, repassaria: 'Sim' };
+    expect(linhaCartilha(base)).toEqual({
+      id: ID,
+      Data: '2026-12-01',
+      'Clareza (1 a 5)': 5,
+      'Utilidade (1 a 5)': 4,
+      Repassaria: 'Sim',
+      Comentário: '',
+      'Nome (autorizado)': '',
+      'Cargo (autorizado)': '',
+      'Empresa (autorizada)': '',
+    });
+    const linha = linhaCartilha({ ...base, comentario: 'Boa', nome: 'Ana', cargo: 'Gerente', empresa: 'X' });
+    expect([linha.Comentário, linha['Nome (autorizado)'], linha['Cargo (autorizado)'], linha['Empresa (autorizada)']]).toEqual(['Boa', 'Ana', 'Gerente', 'X']);
+  });
+});
+
 describe('envio para o Apps Script', () => {
   it('manda token, aba e linha num POST', async () => {
     const f = fetchFalso(() => json({ ok: true }));
@@ -89,6 +108,18 @@ describe('envio para o Apps Script', () => {
       f3: null,
     });
     expect(JSON.parse(String(f.mock.calls[0][1]?.body)).aba).toBe('Feedback');
+  });
+
+  it('avaliação da cartilha vai para a aba Cartilha', async () => {
+    const f = fetchFalso(() => json({ ok: true }));
+    await criarArmazenamentoGoogleSheets({ url: URL_APP, token: 't', fetch: f }).salvarCartilha({
+      id: ID,
+      data: '2026-12-01',
+      clareza: 4,
+      utilidade: 5,
+      repassaria: 'Sim',
+    });
+    expect(JSON.parse(String(f.mock.calls[0][1]?.body)).aba).toBe('Cartilha');
   });
 
   it('falha quando o Apps Script recusa, responde erro ou não manda JSON', async () => {

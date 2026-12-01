@@ -7,20 +7,23 @@
  * Quem chama é o servidor do site (/api/respostas), nunca o navegador de quem respondeu: o endereço
  * e o token não aparecem para o público. Sem o token certo, nada é gravado.
  *
- * Duas abas, criadas sozinhas no primeiro envio:
- * - Diagnosticos: uma linha por rodada do diagnóstico.
- * - Feedback: uma linha por envio do feedback.
- * A primeira coluna é o id da rodada. Se a mesma rodada chegar de novo (a pessoa voltou e mudou uma
- * resposta), a linha é atualizada em vez de duplicada.
+ * Três abas, criadas sozinhas no primeiro envio, e nenhuma ligada às outras:
+ * - Diagnosticos: uma linha por rodada que a pessoa escolheu enviar (perfil, notas e respostas, sem nome).
+ * - Feedback: uma linha por envio do feedback do diagnóstico.
+ * - Cartilha: uma linha por avaliação da cartilha.
+ * A primeira coluna é um id aleatório (UUID) de cada envio. O feedback e a avaliação da cartilha ganham
+ * um id novo a cada envio, nunca o da rodada do diagnóstico: um nome autorizado nunca fica ligado às
+ * respostas de uma empresa. Se o mesmo id chegar de novo (a pessoa mudou respostas do diagnóstico e
+ * enviou outra vez), a linha é atualizada em vez de duplicada.
  *
  * Não renomeie nem reordene a primeira linha das abas: é ela que diz em que coluna vai cada dado.
  * Colunas novas que o site passar a mandar entram sozinhas no fim.
  */
 
-var ABAS = ['Diagnosticos', 'Feedback'];
+var ABAS = ['Diagnosticos', 'Feedback', 'Cartilha'];
 var MAX_COLUNAS = 60;
 var MAX_CABECALHO = 100;
-var MAX_TEXTO = 200;
+var MAX_TEXTO = 500;
 var MAX_NOME_COLUNA = 40;
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

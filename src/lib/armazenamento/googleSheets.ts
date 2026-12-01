@@ -4,10 +4,11 @@
 // e cria no fim as colunas que ainda não existem. Por isso os nomes abaixo são os títulos da planilha.
 import { BLOCO_CC, BLOCO_TO, PERGUNTAS_GERAIS } from '@/content/diagnostico/perguntas';
 import { FUNCOES, NOME_FAIXA, NOME_FUNCAO, ROTULO_RESPOSTA } from '@/content/diagnostico/textos';
-import type { Armazenamento, RegistroDiagnostico, RegistroFeedback } from './tipos';
+import type { Armazenamento, RegistroCartilha, RegistroDiagnostico, RegistroFeedback } from './tipos';
 
 export const ABA_DIAGNOSTICOS = 'Diagnosticos';
 export const ABA_FEEDBACK = 'Feedback';
+export const ABA_CARTILHA = 'Cartilha';
 
 export type Linha = Record<string, string | number>;
 
@@ -41,6 +42,20 @@ export function linhaFeedback(r: RegistroFeedback): Linha {
     'Útil (1 a 5)': r.f1 ?? '',
     'Vai adotar ações': r.f2 ?? '',
     'Tema de interesse': r.f3 ?? '',
+    'Empresa (autorizada)': r.empresa ?? '',
+  };
+}
+
+export function linhaCartilha(r: RegistroCartilha): Linha {
+  return {
+    id: r.id,
+    Data: r.data,
+    'Clareza (1 a 5)': r.clareza,
+    'Utilidade (1 a 5)': r.utilidade,
+    Repassaria: r.repassaria,
+    Comentário: r.comentario ?? '',
+    'Nome (autorizado)': r.nome ?? '',
+    'Cargo (autorizado)': r.cargo ?? '',
     'Empresa (autorizada)': r.empresa ?? '',
   };
 }
@@ -85,5 +100,6 @@ export function criarArmazenamentoGoogleSheets(cfg: ConfigGoogleSheets): Armazen
   return {
     salvarDiagnostico: (r) => enviar(ABA_DIAGNOSTICOS, linhaDiagnostico(r)),
     salvarFeedback: (r) => enviar(ABA_FEEDBACK, linhaFeedback(r)),
+    salvarCartilha: (r) => enviar(ABA_CARTILHA, linhaCartilha(r)),
   };
 }

@@ -1,15 +1,26 @@
 // O que o navegador manda para /api/respostas, validado com zod dos dois lados.
-// Só o que "Dados coletados e LGPD" permite: perfil, respostas (as notas o servidor recalcula), feedback e,
-// só com a caixa de consentimento marcada, o nome da empresa. Nada de IP, navegador, nome ou e-mail.
+// Três envios, todos por escolha da pessoa e guardados em abas separadas:
+// - diagnostico: perfil e respostas (as notas o servidor recalcula), só quando a pessoa clica em
+//   "Enviar respostas anônimas". Nunca leva nome, cargo, empresa nem e-mail.
+// - feedback: opinião sobre o diagnóstico e, só com a caixa marcada, o nome da empresa.
+// - cartilha: avaliação da cartilha e, só com a caixa marcada, nome, cargo e empresa.
+// Cada envio tem o próprio UUID. O do feedback e o da cartilha são novos a cada envio e nunca são o da
+// rodada do diagnóstico, para que um nome autorizado não fique ligado a respostas de vulnerabilidade.
+// Nada de IP nem navegador.
 import { z } from 'zod';
+import { LIMITE_COMENTARIO, OPCOES_REPASSARIA } from '@/content/avaliacaoCartilha';
 import { FEEDBACK, PERFIL } from '@/content/diagnostico/textos';
 import { PERGUNTA_POR_ID, perguntasDaEmpresa } from './calculo';
 import type { IdPerfil } from './tipos';
 
 const opcoes = (id: IdPerfil) => PERFIL.find((p) => p.id === id)!.opcoes as [string, ...string[]];
 
-/** Identificador aleatório de uma rodada do diagnóstico: liga o feedback às respostas, e nada mais. */
+/** Identificador aleatório do envio. No diagnóstico, serve só para atualizar a mesma linha se as respostas mudarem. */
 const id = z.uuid();
+
+const nota = z.union([1, 2, 3, 4, 5].map((n) => z.literal(n)));
+const textoCurto = (max: number) => z.string().trim().min(1).max(max).optional();
+
 
 export const esquemaDiagnostico = z
   .strictObject({
@@ -53,8 +64,27 @@ export const esquemaFeedback = z
     path: ['empresa'],
   });
 
-export const esquemaEnvio = z.union([esquemaDiagnostico, esquemaFeedback]);
+export const esquemaCartilha = z
+  .strictObject({
+    tipo: z.literal('cartilha'),
+    id,
+    clareza: nota,
+    utilidade: nota,
+    repassaria: z.enum(OPCOES_REPASSARIA),
+    comentario: textoCurto(LIMITE_COMENTARIO),
+    consentimento: z.boolean(),
+    nome: textoCurto(120),
+    cargo: textoCurto(80),
+    empresa: textoCurto(120),
+  })
+  .refine((c) => c.consentimento || (c.nome === undefined && c.cargo === undefined && c.empresa === undefined), {
+    message: 'nome, cargo e empresa só com consentimento',
+    path: ['consentimento'],
+  });
+
+export const esquemaEnvio = z.union([esquemaDiagnostico, esquemaFeedback, esquemaCartilha]);
 
 export type EnvioDiagnostico = z.infer<typeof esquemaDiagnostico>;
 export type EnvioFeedback = z.infer<typeof esquemaFeedback>;
+export type EnvioCartilha = z.infer<typeof esquemaCartilha>;
 export type Envio = z.infer<typeof esquemaEnvio>;

@@ -1,4 +1,5 @@
 import { Logo } from '@/components/Logo';
+import { GITHUB } from '@/content/site';
 
 /* Rodapé, igual ao dos protótipos. */
 export function Rodape() {
@@ -16,6 +17,7 @@ export function Rodape() {
           <li><a className="esc-flink" href="/sobre">Sobre</a></li>
           <li><a className="esc-flink" href="/privacidade">Privacidade</a></li>
           <li><a className="esc-flink" href="/sobre#fontes">Fontes</a></li>
+          <li><a className="esc-flink" href={GITHUB}>Código aberto (GitHub)</a></li>
         </ul>
       </nav>
       <p className="esc-footer__end">2026 · UNIP</p>

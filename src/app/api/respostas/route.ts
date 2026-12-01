@@ -1,4 +1,4 @@
-// Recebe as respostas do diagnóstico e o feedback. Valida o corpo com zod e guarda só o que o esquema permite.
+// Recebe as respostas do diagnóstico (só quando a pessoa escolhe contribuir), o feedback e a avaliação da cartilha. Valida o corpo com zod e guarda só o que o esquema permite.
 // Não lê cabeçalhos (IP, navegador) e não registra a requisição; em caso de falha, o log mostra só o motivo.
 import { armazenamento } from '@/lib/armazenamento';
 import { calcular } from '@/lib/diagnostico/calculo';
@@ -39,9 +39,20 @@ export async function POST(request: Request): Promise<Response> {
         notasPorFuncao: res.notasPorFuncao,
         naoSei: res.naoSei,
       });
-    } else {
+    } else if (r.data.tipo === 'feedback') {
       const { id, f1, f2, f3, consentimento, empresa } = r.data;
       await armazenamento.salvarFeedback({ id, data, f1, f2, f3, ...(consentimento && empresa ? { empresa } : {}) });
+    } else {
+      const { id, clareza, utilidade, repassaria, comentario, consentimento, nome, cargo, empresa } = r.data;
+      await armazenamento.salvarCartilha({
+        id,
+        data,
+        clareza,
+        utilidade,
+        repassaria,
+        ...(comentario ? { comentario } : {}),
+        ...(consentimento ? { ...(nome ? { nome } : {}), ...(cargo ? { cargo } : {}), ...(empresa ? { empresa } : {}) } : {}),
+      });
     }
   } catch (err) {
     // Só o motivo da falha (configuração, planilha fora do ar); nenhum dado da pessoa entra no log.
