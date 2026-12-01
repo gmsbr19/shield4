@@ -135,6 +135,12 @@ describe('Apps Script da planilha (google-sheets/Codigo.gs)', () => {
     ]);
   });
 
+  it('aceita a aba Cartilha, com comentário de até 500 caracteres', () => {
+    const { post, abas } = carregar();
+    expect(post({ token: TOKEN, aba: 'Cartilha', linha: { id: ID_A, 'Clareza (1 a 5)': 5, Comentário: 'a'.repeat(500) } })).toEqual({ ok: true });
+    expect(abas.get('Cartilha')!.linhas[1]).toEqual([ID_A, 5, 'a'.repeat(500)]);
+  });
+
   it('sem o token certo, nada é gravado', () => {
     const { post, abas } = carregar();
     expect(post({ token: 'errado', aba: 'Feedback', linha: { id: ID_A } })).toEqual({ ok: false, erro: 'não autorizado' });
@@ -149,7 +155,7 @@ describe('Apps Script da planilha (google-sheets/Codigo.gs)', () => {
     expect(post({ token: TOKEN, aba: 'Feedback', linha: { id: '=1+1' } }).ok).toBe(false);
     expect(post({ token: TOKEN, aba: 'Feedback', linha: { Data: 'x', id: ID_A } }).ok).toBe(false);
     expect(post({ token: TOKEN, aba: 'Feedback', linha: { id: ID_A, x: { a: 1 } } }).ok).toBe(false);
-    expect(post({ token: TOKEN, aba: 'Feedback', linha: { id: ID_A, x: 'a'.repeat(201) } }).ok).toBe(false);
+    expect(post({ token: TOKEN, aba: 'Feedback', linha: { id: ID_A, x: 'a'.repeat(501) } }).ok).toBe(false);
     expect(post('{quebrado').ok).toBe(false);
     expect(abas.size).toBe(0);
   });

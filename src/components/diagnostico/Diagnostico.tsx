@@ -3,7 +3,9 @@
  * Mesma sequência de telas (abertura → perfil → perguntas → [transição + bloco] → resultado + feedback),
  * mesmas classes, ids e aria-*, mesmos tempos (160 ms de saída, entrada alternando in1/in2).
  * Diferenças forçadas pelo Next.js: o resultado tem endereço próprio (/diagnostico/resultado) e o estado
- * fica no sessionStorage para sobreviver à troca de endereço e ao recarregar a página. */
+ * fica no sessionStorage para sobreviver à troca de endereço e ao recarregar a página.
+ * Nada sai do navegador sem a pessoa escolher: as respostas só vão para /api/respostas quando ela clica em
+ * "Enviar respostas anônimas", e o feedback só quando clica em "Enviar", com um id próprio a cada envio. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button, GlassPanel, QuestionCard, RiskBadge, ScoreBar, type Answer } from '@/components/escudo';
@@ -19,6 +21,7 @@ const RESULTADO = '/diagnostico/resultado';
 const EM_DESENVOLVIMENTO = process.env.NODE_ENV !== 'production';
 
 type Estado = Sessao & { phase: '' | 'out' | 'in1' | 'in2'; dir: 'f' | 'b' };
+type StatusContribuicao = 'idle' | 'sending' | 'error';
 
 const estadoInicial = (): Estado => ({
   pos: -1, answers: {}, fb: feedbackVazio(), id: null, enviado: null, exemplo: false, phase: '', dir: 'f',
@@ -138,8 +141,7 @@ export function Diagnostico() {
 
   const setAnswer = (id: string, v: string) => setS((prev) => ({ ...prev, answers: { ...prev.answers, [id]: v } }));
 
-  // Cada rodada ganha um identificador aleatório, que só liga o feedback às respostas.
-  const start = () => go(0, 'f', sRef.current.id ? undefined : { id: crypto.randomUUID() });
+  const start = () => go(0, 'f');
   const loadSample = (e: ReactMouseEvent) => {
     e.preventDefault();
     const a: Respostas = { ...EXEMPLO };
@@ -191,28 +193,32 @@ export function Diagnostico() {
     if (motionOK.current) main.querySelectorAll('.esc-overline').forEach((o) => embaralhar(o));
   }, [s.pos, pronto]);
 
-  // ---------- Envio das respostas (uma vez por rodada; de novo só se mudarem) ----------
-  const enviando = useRef(false);
-  useEffect(() => {
-    if (!pronto || screen !== 'resultado' || s.exemplo || !s.id || enviando.current) return;
-    const corpo = paraEnvio(s.answers);
+  // ---------- Contribuir com as estatísticas: só quando a pessoa clica ----------
+  // O id da rodada nasce no primeiro envio e serve só para atualizar a mesma linha se as respostas mudarem.
+  const [contrib, setContrib] = useState<StatusContribuicao>('idle');
+  const contribuir = () => {
+    const cur = sRef.current;
+    if (contrib === 'sending' || cur.exemplo) return;
+    const corpo = paraEnvio(cur.answers);
     const chave = JSON.stringify(corpo);
-    if (s.enviado === chave) return;
-    enviando.current = true;
-    enviar({ tipo: 'diagnostico', id: s.id, ...corpo }).then((ok) => {
-      enviando.current = false;
-      if (ok) set({ enviado: chave });
+    if (cur.enviado === chave) return;
+    const id = cur.id ?? crypto.randomUUID();
+    setContrib('sending');
+    enviar({ tipo: 'diagnostico', id, ...corpo }).then((ok) => {
+      setContrib(ok ? 'idle' : 'error');
+      if (ok) set({ id, enviado: chave });
     });
-  }, [pronto, screen, s.answers, s.enviado, s.exemplo, s.id, set]);
+  };
 
+  // O feedback ganha um UUID novo a cada envio, nunca o da rodada: o nome da empresa, quando autorizado,
+  // não fica ligado às respostas do diagnóstico.
   const sendFb = () => {
     const cur = sRef.current;
     if (cur.fb.status === 'sending') return;
-    const id = cur.id ?? crypto.randomUUID();
     const { f1, f2, f3, consent, company } = cur.fb;
     const empresa = company.trim().slice(0, 120);
     setFb({ status: 'sending' });
-    enviar({ tipo: 'feedback', id, f1, f2, f3, consentimento: consent, ...(consent && empresa ? { empresa } : {}) }).then((ok) =>
+    enviar({ tipo: 'feedback', id: crypto.randomUUID(), f1, f2, f3, consentimento: consent, ...(consent && empresa ? { empresa } : {}) }).then((ok) =>
       setFb({ status: ok ? 'sent' : 'error' }),
     );
   };
@@ -301,6 +307,15 @@ export function Diagnostico() {
     sent: fb.status === 'sent', form: fb.status !== 'sent', error: fb.status === 'error',
     f1: mk('f1', FEEDBACK.f1.opcoes), f2: mk('f2', FEEDBACK.f2.opcoes), f3: mk('f3', FEEDBACK.f3.opcoes),
   };
+  const chaveAtual = screen === 'resultado' && !s.exemplo ? JSON.stringify(paraEnvio(s.answers)) : null;
+  const ct = {
+    hid: 'ct-t-' + uid,
+    mostrar: screen === 'resultado' && !s.exemplo,
+    enviado: !!s.enviado && s.enviado === chaveAtual,
+    mudou: !!s.enviado && s.enviado !== chaveAtual,
+    enviando: contrib === 'sending',
+    erro: contrib === 'error',
+  };
   const showFooter = screen === 'abertura' || screen === 'resultado';
 
   return (
@@ -321,7 +336,7 @@ export function Diagnostico() {
               <GlassPanel padding="lg">
                 <ul className="esc-feats">
                   <li className="esc-feat"><span className="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span>Cerca de 5 minutos</li>
-                  <li className="esc-feat"><span className="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 8 5 5"></path><path d="m22 8-5 5"></path></svg></span>Anônimo e sem cadastro</li>
+                  <li className="esc-feat"><span className="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m17 8 5 5"></path><path d="m22 8-5 5"></path></svg></span>Sem cadastro; nada é enviado sem você escolher</li>
                   <li className="esc-feat"><span className="esc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg></span>Relatório em PDF no final</li>
                 </ul>
                 <div className="esc-who">
@@ -465,6 +480,33 @@ export function Diagnostico() {
           </div>
         )}
 
+        {/* Contribuir com as estatísticas: opcional, logo antes do feedback */}
+        {ct.mostrar && (
+          <div className="esc-screen esc-fbs">
+            <GlassPanel as="section" padding="lg" aria-labelledby={ct.hid}>
+              <div className="esc-fb">
+                <h2 className="esc-h2" id={ct.hid}>Contribuir com as estatísticas do projeto</h2>
+                <p className="esc-body">Até aqui, nada saiu do seu navegador. Se quiser, envie o perfil e as respostas para as estatísticas do projeto: sem nome nem e-mail, sem nada que identifique a empresa.</p>
+                {ct.enviado && (
+                  <p className="esc-msg esc-msg--ok" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Respostas enviadas. Obrigado por contribuir!</span></p>
+                )}
+                {ct.mudou && (
+                  <p className="esc-msg" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>Você mudou respostas depois de enviar. Se quiser, atualize o envio: a mesma linha é substituída.</span></p>
+                )}
+                {ct.erro && (
+                  <p className="esc-msg" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>Não conseguimos enviar agora. Tente de novo em alguns minutos; seu resultado continua aqui.</span></p>
+                )}
+                {!ct.enviado && (
+                  <div>
+                    <Button variant="secondary" onClick={contribuir} disabled={ct.enviando}>{ct.mudou ? 'Atualizar respostas enviadas' : 'Enviar respostas anônimas'}</Button>
+                  </div>
+                )}
+                <p className="esc-small">Veja o que é guardado na <a className="esc-inline" href="/privacidade">política de privacidade</a>.</p>
+              </div>
+            </GlassPanel>
+          </div>
+        )}
+
         {/* Feedback, logo abaixo do resultado */}
         {screen === 'resultado' && (
           <div className="esc-screen esc-fbs">
@@ -510,7 +552,7 @@ export function Diagnostico() {
                           <input className="esc-input" id={fbv.cid} type="text" autoComplete="organization" value={fb.company} onChange={(e) => setFb({ company: e.target.value })} />
                         </div>
                       )}
-                      <p className="esc-small">Opcional. Sem essa autorização, guardamos só as respostas, sem nada que identifique a empresa. Saiba mais na <a className="esc-inline" href="/privacidade">política de privacidade</a>.</p>
+                      <p className="esc-small">Opcional. Sem essa autorização, o feedback vai sem nada que identifique a empresa. Com ela, o nome fica só junto deste feedback, nunca junto das respostas ou da nota do diagnóstico. Saiba mais na <a className="esc-inline" href="/privacidade">política de privacidade</a>.</p>
                     </div>
                     {fbv.error && (
                       <p className="esc-msg" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span>Não conseguimos enviar agora. Tente de novo em alguns minutos; seu resultado continua aqui.</span></p>

@@ -19,9 +19,9 @@ export interface Sessao {
   pos: number;
   answers: Respostas;
   fb: Feedback;
-  /** Rodada atual (UUID aleatório), criada ao começar. */
+  /** UUID da rodada, criado só quando a pessoa escolhe enviar as respostas; serve para atualizar a mesma linha. */
   id: string | null;
-  /** Respostas já enviadas para /api/respostas nesta rodada (JSON), para não mandar de novo. */
+  /** Respostas que a pessoa escolheu enviar nesta rodada (JSON), para saber se mudaram depois. */
   enviado: string | null;
   /** Rodada do "Ver exemplo de resultado": nunca é enviada. */
   exemplo: boolean;

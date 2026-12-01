@@ -14,6 +14,7 @@ export interface RegistroDiagnostico {
 }
 
 export interface RegistroFeedback {
+  /** UUID novo a cada envio, nunca o da rodada do diagnóstico. */
   id: string;
   data: string;
   f1: number | null;
@@ -23,7 +24,22 @@ export interface RegistroFeedback {
   empresa?: string;
 }
 
+export interface RegistroCartilha {
+  /** UUID novo a cada envio. */
+  id: string;
+  data: string;
+  clareza: number;
+  utilidade: number;
+  repassaria: string;
+  comentario?: string;
+  /** Os três só quando a pessoa marcou a autorização. */
+  nome?: string;
+  cargo?: string;
+  empresa?: string;
+}
+
 export interface Armazenamento {
   salvarDiagnostico(r: RegistroDiagnostico): Promise<void>;
   salvarFeedback(r: RegistroFeedback): Promise<void>;
+  salvarCartilha(r: RegistroCartilha): Promise<void>;
 }

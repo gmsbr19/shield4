@@ -25,7 +25,7 @@ export default function Home() {
                   <Button variant="primary" size="lg" href="/diagnostico" iconAfter="arrowRight">Fazer o diagnóstico</Button>
                   <Button variant="secondary" size="lg" href="/riscos">Entender os riscos</Button>
                 </div>
-                <p className="esc-hero__note">Gratuito, anônimo e sem cadastro.</p>
+                <p className="esc-hero__note">Gratuito, sem cadastro e roda no seu navegador.</p>
               </div>
             </div>
             <div className="esc-hero__art esc-reveal" style={{ '--i': 2, position: 'relative' } as CSSProperties}>

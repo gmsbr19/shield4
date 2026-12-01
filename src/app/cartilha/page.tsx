@@ -1,8 +1,10 @@
 /* Cartilha: sem protótipo. Montada com os componentes e as classes da Home e os textos do mapa do site.
+ * Abaixo do conteúdo, a avaliação (#avaliar, o link do e-mail aos gestores aponta para cá).
  * O PDF fica em public/; o atributo download (passado por spread, fora da tipagem do Button) baixa o arquivo com nome legível. */
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { AvaliacaoCartilha } from '@/components/AvaliacaoCartilha';
 import { Button, GlassPanel } from '@/components/escudo';
 import { Revelacao, Secao } from '@/components/Revelar';
 import { Rodape } from '@/components/Rodape';
@@ -61,6 +63,13 @@ export default function Cartilha() {
                 <p className="esc-small">Pode imprimir e compartilhar à vontade, citando o projeto.</p>
               </div>
             </GlassPanel>
+          </div>
+        </Secao>
+
+        <Secao className="esc-sec" id="avaliar" sec="avaliar" aria-label="Avaliação da cartilha">
+          <div className="esc-glow esc-glow--1" aria-hidden="true" style={{ width: '480px', height: '480px', top: '50%', right: '-4%' }}></div>
+          <div className="esc-reveal" style={i(0)}>
+            <AvaliacaoCartilha />
           </div>
         </Secao>
       </main>

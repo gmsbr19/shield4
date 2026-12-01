@@ -4,7 +4,7 @@
 import { criarArmazenamentoGoogleSheets } from './googleSheets';
 import type { Armazenamento } from './tipos';
 
-export type { Armazenamento, RegistroDiagnostico, RegistroFeedback } from './tipos';
+export type { Armazenamento, RegistroCartilha, RegistroDiagnostico, RegistroFeedback } from './tipos';
 
 type Ambiente = Partial<Record<'NODE_ENV' | 'GOOGLE_SHEETS_URL' | 'GOOGLE_SHEETS_TOKEN', string>>;
 
@@ -27,6 +27,9 @@ export function armazenamentoProvisorio(nodeEnv: string | undefined): Armazename
     async salvarFeedback(r) {
       registrar('feedback', r);
     },
+    async salvarCartilha(r) {
+      registrar('cartilha', r);
+    },
   };
 }
 
@@ -35,7 +38,7 @@ function armazenamentoComErro(motivo: string): Armazenamento {
   const falhar = async () => {
     throw new Error(motivo);
   };
-  return { salvarDiagnostico: falhar, salvarFeedback: falhar };
+  return { salvarDiagnostico: falhar, salvarFeedback: falhar, salvarCartilha: falhar };
 }
 
 export function escolherArmazenamento(env: Ambiente): Armazenamento {
